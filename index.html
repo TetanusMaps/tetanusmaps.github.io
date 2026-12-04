@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TETANUS | US Monthly | No BP Wipe | Africa 6000</title>
+<meta name="description" content="TETANUS is a North America vanilla 1x Rust server. Monthly map-only wipes, blueprints never wipe, custom Africa 6000 map, team limit 15, active admins, noob friendly.">
+<meta property="og:title" content="TETANUS | US Monthly | No BP Wipe | Africa 6000">
+<meta property="og:description" content="Vanilla 1x Rust. The map wipes monthly. Your blueprints never wipe.">
+<meta property="og:image" content="assets/header.jpg">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root{
+    --bg:#0d0b0a; --panel:#171311; --panel2:#1f1916; --line:#3a2a22;
+    --rust:#e2621b; --rust2:#ff8a3d; --cream:#efe3cf; --muted:#b3a497;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--cream);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5;
+    background-image:radial-gradient(ellipse at top, #2a1a12 0%, #0d0b0a 60%);
+  }
+  a{color:var(--rust2)}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 18px}
+  header.hero{position:relative; text-align:center; padding:0 0 28px}
+  header.hero img.banner{width:100%; max-height:520px; object-fit:cover; display:block; border-bottom:3px solid var(--rust)}
+  .tag{display:inline-block; margin-top:22px; padding:6px 14px; border:1px solid var(--rust); color:var(--rust2);
+       letter-spacing:.18em; font-size:13px; text-transform:uppercase; border-radius:999px}
+  h1{font-size:clamp(30px,6vw,56px); margin:14px 0 6px; letter-spacing:.04em; text-transform:uppercase;
+     text-shadow:0 0 24px rgba(226,98,27,.45)}
+  .sub{color:var(--muted); font-size:clamp(15px,2.2vw,20px); margin:0}
+  section{padding:34px 0}
+  h2{font-size:clamp(22px,3.4vw,32px); text-transform:uppercase; letter-spacing:.08em; margin:0 0 18px;
+     border-left:5px solid var(--rust); padding-left:12px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+        border-radius:14px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  /* countdown */
+  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px}
+  .count div{background:#0f0c0b; border:1px solid var(--line); border-radius:12px; padding:16px 6px; text-align:center}
+  .count b{display:block; font-size:clamp(34px,7vw,64px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
+  .count span{display:block; margin-top:8px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+  .when{margin:14px 0 0; color:var(--cream); text-align:center}
+  .when small{color:var(--muted)}
+  /* connect */
+  .connect{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
+  code.cmd{flex:1 1 320px; background:#0b0908; border:1px dashed var(--rust); border-radius:10px; padding:14px 16px;
+           font-size:clamp(15px,2.4vw,22px); color:#fff; overflow-x:auto; white-space:nowrap}
+  button, .btn{cursor:pointer; border:0; border-radius:10px; padding:14px 22px; font-size:16px; font-weight:700;
+        text-transform:uppercase; letter-spacing:.08em; text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
+  .primary{background:linear-gradient(180deg,var(--rust2),var(--rust)); color:#1a0d06}
+  .primary:hover{filter:brightness(1.08)}
+  .ghost{background:transparent; color:var(--cream); border:1px solid var(--line)}
+  .hint{color:var(--muted); font-size:14px; margin:10px 0 0}
+  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+  /* pitch */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .feat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
+  .feat h3{margin:0 0 6px; color:var(--rust2); font-size:18px; text-transform:uppercase; letter-spacing:.05em}
+  .feat p{margin:0; color:var(--muted)}
+  /* map */
+  .map{display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:center}
+  .map img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+  /* rules */
+  ol.rules{margin:0; padding-left:22px}
+  ol.rules li{margin:6px 0}
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); text-align:center; font-size:14px}
+  @media (max-width:720px){ .map{grid-template-columns:1fr} .count{gap:8px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="banner" src="assets/header.jpg" alt="TETANUS No BP Wipe - Vanilla, Monthly, NA">
+  <div class="wrap">
+    <span class="tag">North America &bull; Community &bull; Vanilla 1x</span>
+    <h1>TETANUS No BP Wipe</h1>
+    <p class="sub">Monthly map-only wipes on a custom Africa 6000 map. Your blueprints never wipe.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary" href="steam://connect/157.85.91.137:28015">Join Server</a>
+      <a class="btn ghost" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Join Discord</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="countdown">
+    <h2>Next Map Wipe</h2>
+    <div class="card">
+      <div class="count" aria-live="polite">
+        <div><b id="d">--</b><span>Days</span></div>
+        <div><b id="h">--</b><span>Hours</span></div>
+        <div><b id="m">--</b><span>Minutes</span></div>
+        <div><b id="s">--</b><span>Seconds</span></div>
+      </div>
+      <p class="when">Thursday, January 7, 2027 at 11:00 AM Pacific (2:00 PM Eastern)<br>
+        <small>Map only. Blueprints stay. Wipes happen on the first Thursday of every month.</small></p>
+    </div>
+  </section>
+
+  <section id="connect">
+    <h2>Connect</h2>
+    <div class="card">
+      <div class="connect">
+        <code class="cmd" id="cmd">client.connect 157.85.91.137:28015</code>
+        <button class="primary" id="copy" type="button">Copy</button>
+      </div>
+      <p class="hint">Press <b>F1</b> in Rust and paste the command. Or search <b>TETANUS</b> in the Community tab of the server browser.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Why TETANUS</h2>
+    <div class="grid">
+      <div class="feat"><h3>Blueprints Never Wipe</h3><p>Learn a blueprint once and keep it forever. Only the map resets.</p></div>
+      <div class="feat"><h3>Monthly Map Wipes</h3><p>A fresh map every month on Facepunch force wipe. Time to build, raid and settle in.</p></div>
+      <div class="feat"><h3>Africa 6000 Custom Map</h3><p>Play on a custom map shaped like Africa, size 6000, with room to roam.</p></div>
+      <div class="feat"><h3>100% Vanilla</h3><p>Vanilla 1x gather and loot. No kits, no boosted rates, no pay to win.</p></div>
+      <div class="feat"><h3>Team Limit 15</h3><p>Max 15 players per team.</p></div>
+      <div class="feat"><h3>Active Admins</h3><p>Cheaters get banned. Report players through a ticket in our Discord.</p></div>
+      <div class="feat"><h3>Noob Friendly</h3><p>Newer players are welcome. Ask questions and find teammates in Discord.</p></div>
+      <div class="feat"><h3>201 Slots</h3><p>Plenty of room for everyone on wipe day and beyond.</p></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Africa 6000 Map</h2>
+    <div class="card map">
+      <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map">
+      <div>
+        <p>The current wipe runs on our custom <b>Africa 6000</b> map: the shape of Africa, surrounded by ocean, with desert in the north, green savanna and jungle through the middle and south, and a snowy peak.</p>
+        <p style="color:var(--muted)">Wiped Thursday, December 3, 2026. Next map wipe Thursday, January 7, 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>Server Rules</h2>
+    <div class="card">
+      <p style="margin-top:0">Vanilla Rust. Map wipes only, so your blueprints always stay.</p>
+      <ol class="rules">
+        <li>No cheating, scripts, macros, or ESP. Permanent ban.</li>
+        <li>If anyone on your team cheats, the whole team can be banned.</li>
+        <li>No ban evasion with alt accounts.</li>
+        <li>No bug abuse: no rock or terrain bases, glitching, or duping.</li>
+        <li>No stream sniping.</li>
+        <li>No racism, slurs, threats, or harassment.</li>
+        <li>No doxxing. Instant permanent ban.</li>
+        <li>No posting private DMs or tickets in public.</li>
+        <li>No impersonating staff.</li>
+        <li>No real-money trading.</li>
+        <li>No advertising other servers or Discords.</li>
+        <li>No spamming chat or voice.</li>
+        <li>Admins may play, but admin tools are for moderation only.</li>
+        <li>Max 15 players per team.</li>
+      </ol>
+      <p style="color:var(--muted)">Report cheaters or appeal bans: open a ticket in Discord with a clip or screenshots.<br>
+      Breaking the rules can get you a warning, timeout, or ban. - the TETANUS owner</p>
+    </div>
+  </section>
+
+  <section id="discord">
+    <h2>Discord</h2>
+    <div class="card" style="text-align:center">
+      <p>Wipe announcements, looking for group, rules and support.</p>
+      <a class="btn primary" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">discord.gg/JgmybAbWrg</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="" width="64" height="64" style="border-radius:50%"><br>
+  TETANUS No BP Wipe &bull; North America vanilla Rust &bull; Run by the TETANUS owner<br>
+  Not affiliated with Facepunch Studios.
+</footer>
+
+<script>
+  // Thursday, January 7, 2027, 11:00 AM Pacific Standard Time (UTC-8) = 19:00 UTC
+  var target = Date.UTC(2027, 0, 7, 19, 0, 0);
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      document.getElementById("d").textContent = "0";
+      document.getElementById("h").textContent = "00";
+      document.getElementById("m").textContent = "00";
+      document.getElementById("s").textContent = "00";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    document.getElementById("d").textContent = Math.floor(s / 86400);
+    document.getElementById("h").textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById("m").textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById("s").textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var text = document.getElementById("cmd").textContent;
+    var btn = this;
+    function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy"; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
