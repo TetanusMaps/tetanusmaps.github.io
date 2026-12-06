@@ -23,55 +23,74 @@
   }
   a{color:var(--rust2)}
   .wrap{max-width:1040px; margin:0 auto; padding:0 18px}
-  header.hero{position:relative; text-align:center; padding:0 0 28px}
-  header.hero img.banner{width:100%; max-height:520px; object-fit:cover; display:block; border-bottom:3px solid var(--rust)}
-  .tag{display:inline-block; margin-top:22px; padding:6px 14px; border:1px solid var(--rust); color:var(--rust2);
-       letter-spacing:.18em; font-size:13px; text-transform:uppercase; border-radius:999px}
-  h1{font-size:clamp(30px,6vw,56px); margin:14px 0 6px; letter-spacing:.04em; text-transform:uppercase;
+  .top-screen{min-height:100dvh; display:flex; flex-direction:column}
+  header.hero{position:relative; text-align:center; padding:0 0 16px}
+  header.hero img.banner{width:100%; max-height:300px; object-fit:cover; object-position:center 30%; display:block; border-bottom:3px solid var(--rust)}
+  .tag{display:inline-block; margin-top:14px; padding:4px 12px; border:1px solid var(--rust); color:var(--rust2);
+       letter-spacing:.18em; font-size:12px; text-transform:uppercase; border-radius:999px}
+  h1{font-size:clamp(26px,5.4vw,48px); margin:10px 0 4px; letter-spacing:.04em; text-transform:uppercase;
      text-shadow:0 0 24px rgba(226,98,27,.45)}
-  .sub{color:var(--muted); font-size:clamp(15px,2.2vw,20px); margin:0}
-  section{padding:34px 0}
-  h2{font-size:clamp(22px,3.4vw,32px); text-transform:uppercase; letter-spacing:.08em; margin:0 0 18px;
+  .sub{color:var(--muted); font-size:clamp(15px,2.2vw,18px); margin:0}
+  section{padding:18px 0}
+  h2{font-size:clamp(18px,3vw,26px); text-transform:uppercase; letter-spacing:.08em; margin:0 0 10px;
      border-left:5px solid var(--rust); padding-left:12px}
   .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
-        border-radius:14px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  /* countdown */
+        border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  /* countdown (used in the hero wipe chip) */
   .count{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px}
-  .count div{background:#0f0c0b; border:1px solid var(--line); border-radius:12px; padding:16px 6px; text-align:center}
-  .count b{display:block; font-size:clamp(34px,7vw,64px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
-  .count span{display:block; margin-top:8px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
-  .when{margin:14px 0 0; color:var(--cream); text-align:center}
+  .count div{background:#0f0c0b; border:1px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center}
+  .count b{display:block; font-size:clamp(28px,6vw,48px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
+  .count span{display:block; margin-top:6px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+  .when{margin:10px 0 0; color:var(--cream); text-align:center}
   .when small{color:var(--muted)}
   /* connect */
   .connect{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
-  code.cmd{flex:1 1 320px; background:#0b0908; border:1px dashed var(--rust); border-radius:10px; padding:14px 16px;
-           font-size:clamp(15px,2.4vw,22px); color:#fff; overflow-x:auto; white-space:nowrap}
-  button, .btn{cursor:pointer; border:0; border-radius:10px; padding:14px 22px; font-size:16px; font-weight:700;
+  code.cmd{flex:1 1 320px; background:#0b0908; border:1px dashed var(--rust); border-radius:10px; padding:12px 14px;
+           font-size:clamp(15px,2.4vw,20px); color:#fff; overflow-x:auto; white-space:nowrap}
+  button, .btn{cursor:pointer; border:0; border-radius:10px; padding:12px 18px; font-size:15px; font-weight:700;
         text-transform:uppercase; letter-spacing:.08em; text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
   .primary{background:linear-gradient(180deg,var(--rust2),var(--rust)); color:#1a0d06}
   .primary:hover{filter:brightness(1.08)}
   .ghost{background:transparent; color:var(--cream); border:1px solid var(--line)}
-  .hint{color:var(--muted); font-size:14px; margin:10px 0 0}
-  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+  .hint{color:var(--muted); font-size:13px; margin:8px 0 0}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
   /* pitch */
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
-  .feat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
-  .feat h3{margin:0 0 6px; color:var(--rust2); font-size:18px; text-transform:uppercase; letter-spacing:.05em}
-  .feat p{margin:0; color:var(--muted)}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .feat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px}
+  .feat h3{margin:0 0 4px; color:var(--rust2); font-size:14px; text-transform:uppercase; letter-spacing:.05em}
+  .feat p{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
   /* map */
-  .map{display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:center}
-  .map img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+  .map{display:grid; grid-template-columns:1fr; gap:12px; align-items:center}
+  .map img{width:100%; max-height:240px; object-fit:cover; object-position:center; border-radius:12px; border:1px solid var(--line); display:block}
+  .map p{margin:0 0 8px}
+  .map p:last-child{margin:0}
+  /* why + map share a row on desktop */
+  @media (min-width:900px){
+    .split-row{display:grid; grid-template-columns:1.15fr .85fr; gap:20px; align-items:start; padding:18px 0}
+    .split-row > section{padding:0}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* rustyloot + discord share a row on desktop */
+  @media (min-width:900px){
+    .end-row{display:grid; grid-template-columns:1.45fr .85fr; gap:20px; align-items:stretch; padding:18px 0}
+    .end-row > section{padding:0; display:flex; flex-direction:column}
+    .end-row > section > .card{flex:1}
+  }
   /* rules */
-  ol.rules{margin:0; padding-left:22px}
-  ol.rules li{margin:6px 0}
-  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); text-align:center; font-size:14px}
-
+  ol.rules{margin:8px 0; padding-left:22px}
+  ol.rules li{margin:4px 0}
+  .rules-details summary{
+    cursor:pointer; font-weight:700; color:var(--rust2);
+    padding:6px 0; user-select:none;
+  }
+  .rules-details summary::-webkit-details-marker{color:var(--rust2)}
+  .rules-details[open] summary{margin-bottom:4px}
+  footer{border-top:1px solid var(--line); padding:20px 0 160px; color:var(--muted); text-align:center; font-size:14px}
 
   /* Latest Rust Update — Facepunch-style hero, TETANUS colors, our own screenshot */
   .rust-update{
     position:relative;
     width:100vw; left:50%; right:50%; margin-left:-50vw; margin-right:-50vw;
-    min-height:min(72vh, 740px);
     display:flex; flex-direction:column;
     background:#0a0807 url("assets/rust-update-bg.jpg") center/cover no-repeat;
     border-top:1px solid var(--line);
@@ -88,8 +107,7 @@
   .ru-inner{
     position:relative; z-index:1;
     max-width:1040px; width:100%; margin:0 auto;
-    padding:26px 18px 20px;
-    min-height:min(72vh, 740px);
+    padding:18px 18px 16px;
     display:flex; flex-direction:column;
   }
   .ru-top{display:flex; justify-content:flex-end; align-items:center; gap:12px; flex-wrap:wrap}
@@ -100,32 +118,32 @@
     font-weight:800; background:rgba(8,6,5,.35)
   }
   h2.ru-title{
-    font-size:clamp(52px, 13vw, 124px); line-height:.88; font-weight:900;
+    font-size:clamp(36px, 8vw, 72px); line-height:.9; font-weight:900;
     text-transform:uppercase; letter-spacing:.02em; color:#fff;
-    margin:auto 0 18px; padding:0; border:0;
+    margin:14px 0 10px; padding:0; border:0; text-align:right;
     text-shadow:0 10px 40px rgba(0,0,0,.75);
   }
   .ru-summary{
-    margin:0 0 22px auto; max-width:34rem; text-align:right;
-    color:var(--cream); font-size:clamp(15px, 2vw, 18px);
+    margin:0 0 14px auto; max-width:34rem; text-align:right;
+    color:var(--cream); font-size:clamp(14px, 2vw, 17px);
     text-shadow:0 2px 14px #000;
   }
   .ru-actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end; align-items:center}
   .ru-changelog{
     background:rgba(8,6,5,.55); color:var(--cream);
     border:1px solid rgba(239,227,207,.5); border-radius:4px;
-    padding:13px 22px;
+    padding:11px 18px;
   }
   .ru-changelog:hover{border-color:#fff; color:#fff}
   .ru-play{
     background:linear-gradient(180deg,#f3c85a,#d4a017); color:#1a0d06;
-    border-radius:4px; padding:13px 26px; border:0;
+    border-radius:4px; padding:11px 22px; border:0;
   }
   .ru-play:hover{filter:brightness(1.08)}
-  .ru-connect{margin:12px 0 0; text-align:right; color:var(--muted); font-size:13px}
+  .ru-connect{margin:10px 0 0; text-align:right; color:var(--muted); font-size:13px}
   .ru-connect code{color:var(--cream); font-size:13px; white-space:nowrap; letter-spacing:0; font-family:ui-monospace,Consolas,monospace}
   .ru-foot{
-    margin-top:auto; padding-top:18px;
+    margin-top:12px; padding-top:12px;
     display:flex; justify-content:flex-end; gap:16px; flex-wrap:wrap;
     font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)
   }
@@ -133,30 +151,30 @@
   .ru-foot a:hover{color:var(--rust2)}
   @media (max-width:720px){
     .rust-update, .ru-inner{min-height:auto}
-    .ru-inner{padding:22px 16px 200px}
+    .ru-inner{padding:16px 16px 18px}
     .ru-top{justify-content:flex-start}
-    .ru-title{margin:22px 0 14px; font-size:clamp(40px, 16vw, 72px)}
+    .ru-title{margin:12px 0 10px; font-size:clamp(32px, 12vw, 56px); text-align:left}
     .ru-summary{margin-left:0; text-align:left; max-width:none}
     .ru-actions, .ru-connect, .ru-foot{justify-content:flex-start; text-align:left}
     .ru-actions .btn{flex:1 1 140px}
   }
 
   /* RustyLoot affiliate promo */
-  .rl-banner{display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center}
-  .rl-kicker{display:inline-block; margin:0 0 8px; padding:4px 10px; border:1px solid var(--rust);
+  .rl-banner{display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center}
+  .rl-kicker{display:inline-block; margin:0 0 6px; padding:4px 10px; border:1px solid var(--rust);
              color:var(--rust2); letter-spacing:.16em; font-size:11px; text-transform:uppercase; border-radius:999px}
-  .rl-headline{margin:0 0 6px; font-size:clamp(28px,5vw,44px); line-height:1.05; font-weight:900;
+  .rl-headline{margin:0 0 4px; font-size:clamp(24px,4.4vw,36px); line-height:1.05; font-weight:900;
                letter-spacing:.04em; text-transform:uppercase; color:var(--rust2);
                text-shadow:0 0 22px rgba(226,98,27,.4)}
-  .rl-sub{margin:0 0 4px; font-size:clamp(16px,2.2vw,20px); color:var(--cream)}
-  .rl-extra{margin:0 0 14px; color:var(--muted); font-size:14px}
-  .rl-code{display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; background:#0b0908;
-           border:1px dashed var(--rust); border-radius:10px; padding:10px 14px; font-size:clamp(16px,2.4vw,22px);
+  .rl-sub{margin:0 0 2px; font-size:clamp(15px,2.2vw,18px); color:var(--cream)}
+  .rl-extra{margin:0 0 10px; color:var(--muted); font-size:13px}
+  .rl-code{display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; background:#0b0908;
+           border:1px dashed var(--rust); border-radius:10px; padding:8px 12px; font-size:clamp(15px,2.2vw,20px);
            letter-spacing:.12em; font-weight:700; color:#fff}
   .rl-code b{color:var(--rust2)}
-  .rl-legal{margin:12px 0 0; color:var(--muted); font-size:12px}
+  .rl-legal{margin:8px 0 0; color:var(--muted); font-size:12px}
   .rl-legal a{color:var(--muted)}
-  #rustyloot{scroll-margin-top:16px; scroll-margin-bottom:200px; padding-bottom:28px}
+  #rustyloot{scroll-margin-top:16px; scroll-margin-bottom:200px; padding-bottom:18px}
   .crate-wrap{position:relative; display:inline-flex; align-items:center; justify-content:center;
               overflow:hidden; flex-shrink:0}
   .crate-wrap img{display:block; width:100%; height:auto; object-fit:contain; position:relative; z-index:1}
@@ -164,7 +182,7 @@
                background:linear-gradient(105deg, transparent 35%, rgba(255,200,120,.0) 40%,
                  rgba(255,230,180,.55) 50%, rgba(255,200,120,0) 60%, transparent 65%);
                animation:shine-sweep 3.6s ease-in-out infinite}
-  .rl-crate{width:min(200px,32vw)}
+  .rl-crate{width:min(160px,32vw)}
   .sponsor-crate{width:76px}
   @keyframes crate-bob{
     0%,100%{transform:translateY(0)}
@@ -184,9 +202,7 @@
     .crate-anim,.crate-shine{animation:none}
   }
 
-  body{padding-bottom:24px}
   .hero-art{position:relative}
-  header.hero img.banner{width:100%; max-height:520px; object-fit:cover; display:block; border-bottom:3px solid var(--rust)}
   .wipe-float{
     position:absolute; top:14px; left:14px; z-index:5;
     width:min(280px, calc(100% - 28px));
@@ -214,8 +230,9 @@
   .sponsor-float a, .sponsor-float button{pointer-events:auto}
   .sponsor-art{display:none}
   @media (min-width:1200px){
-    .sponsor-art{height:180px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+    .sponsor-art{height:110px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
       pointer-events:none; margin-bottom:-1px}
+    .sponsor-float.no-mascot .sponsor-art{display:none}
   }
   .sponsor-art img{height:100%; width:auto; max-width:100%; object-fit:contain; object-position:center bottom; display:block}
   a.sponsor-card{
@@ -233,29 +250,32 @@
   .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
     background:#000; border:1px solid rgba(255,255,255,.14); border-top:0; padding:5px 12px 7px}
   .sponsor-legal a{color:var(--muted)}
-  footer{padding-bottom:200px}
-  @media (min-width:1200px){ footer{padding-bottom:340px} }
+  @media (min-width:1200px){ footer{padding-bottom:180px} }
   @media (max-width:720px){
+    header.hero img.banner{max-height:180px}
     .sponsor-art{display:none}
     .sponsor-float{left:10px; bottom:10px; width:min(340px, calc(100vw - 20px))}
     .sponsor-reward{font-size:18px}
     .wipe-float{top:8px; left:8px; width:min(220px, calc(100% - 16px)); padding:8px}
     .wipe-float .count b{font-size:18px}
-    footer{padding-bottom:150px}
-    .rl-banner{display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:14px}
-    .rl-crate{width:min(160px,50vw); margin:0 0 2px}
-    #rustyloot{padding-bottom:24px}
-    .map{grid-template-columns:1fr}
+    footer{padding-bottom:140px}
+    .rl-banner{display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:10px}
+    .rl-crate{width:min(140px,46vw); margin:0 0 2px}
+    #rustyloot{padding-bottom:16px}
     .count{gap:8px}
+  }
+  @media (max-width:899px){
+    .grid{grid-template-columns:repeat(2,1fr)}
   }
 </style>
 </head>
 <body>
 
+<div class="top-screen">
 <header class="hero">
   <div class="hero-art">
     <img class="banner" src="assets/header.jpg" alt="TETANUS No BP Wipe - Vanilla, Monthly, NA">
-    <aside class="wipe-float" aria-label="Next map wipe countdown">
+    <aside class="wipe-float" id="countdown" aria-label="Next map wipe countdown">
       <span class="wf-kicker">Next map wipe</span>
       <div class="count" aria-live="polite">
         <div><b id="fd">--</b><span>Days</span></div>
@@ -264,7 +284,7 @@
         <div><b id="fs">--</b><span>Sec</span></div>
       </div>
       <p class="wf-when">Thu, Jan 7, 2027 · 11:00 AM Pacific
-        <small>Map only. Blueprints stay.</small></p>
+        <small>2:00 PM Eastern. Map only. Blueprints stay. First Thursday of every month.</small></p>
     </aside>
   </div>
   <div class="wrap">
@@ -282,20 +302,6 @@
 
 <main class="wrap">
 
-  <section id="countdown">
-    <h2>Next Map Wipe</h2>
-    <div class="card">
-      <div class="count" aria-live="polite">
-        <div><b id="d">--</b><span>Days</span></div>
-        <div><b id="h">--</b><span>Hours</span></div>
-        <div><b id="m">--</b><span>Minutes</span></div>
-        <div><b id="s">--</b><span>Seconds</span></div>
-      </div>
-      <p class="when">Thursday, January 7, 2027 at 11:00 AM Pacific (2:00 PM Eastern)<br>
-        <small>Map only. Blueprints stay. Wipes happen on the first Thursday of every month.</small></p>
-    </div>
-  </section>
-
   <section id="connect">
     <h2>Connect</h2>
     <div class="card">
@@ -306,6 +312,7 @@
       <p class="hint">Press <b>F1</b> in Rust and paste the command. Or search <b>TETANUS</b> in the Community tab of the server browser.</p>
     </div>
   </section>
+</div>
 
 
   <section id="rust-update" class="rust-update" hidden aria-label="Latest official Rust update">
@@ -329,6 +336,7 @@
     </div>
   </section>
 
+  <div class="split-row">
   <section id="why">
     <h2>Why TETANUS</h2>
     <div class="grid">
@@ -353,33 +361,38 @@
       </div>
     </div>
   </section>
+  </div>
 
   <section id="rules">
     <h2>Server Rules</h2>
     <div class="card">
-      <p style="margin-top:0">Vanilla Rust. Map wipes only, so your blueprints always stay.</p>
-      <ol class="rules">
-        <li>No cheating, scripts, macros, or ESP. Permanent ban.</li>
-        <li>If anyone on your team cheats, the whole team can be banned.</li>
-        <li>No ban evasion with alt accounts.</li>
-        <li>No bug abuse: no rock or terrain bases, glitching, or duping.</li>
-        <li>No stream sniping.</li>
-        <li>No racism, slurs, threats, or harassment.</li>
-        <li>No doxxing. Instant permanent ban.</li>
-        <li>No posting private DMs or tickets in public.</li>
-        <li>No impersonating staff.</li>
-        <li>No real-money trading.</li>
-        <li>No advertising other servers or Discords.</li>
-        <li>No spamming chat or voice.</li>
-        <li>Admins may play, but admin tools are for moderation only.</li>
-        <li>Max 15 players per team.</li>
-      </ol>
-      <p style="color:var(--muted)">Report cheaters or appeal bans: open a ticket in Discord with a clip or screenshots.<br>
-      Breaking the rules can get you a warning, timeout, or ban. - the TETANUS owner</p>
+      <p style="margin:0 0 6px">Vanilla Rust. Map wipes only, so your blueprints always stay.</p>
+      <details class="rules-details">
+        <summary>All 14 rules — no cheating, no toxicity, team limit 15</summary>
+        <ol class="rules">
+          <li>No cheating, scripts, macros, or ESP. Permanent ban.</li>
+          <li>If anyone on your team cheats, the whole team can be banned.</li>
+          <li>No ban evasion with alt accounts.</li>
+          <li>No bug abuse: no rock or terrain bases, glitching, or duping.</li>
+          <li>No stream sniping.</li>
+          <li>No racism, slurs, threats, or harassment.</li>
+          <li>No doxxing. Instant permanent ban.</li>
+          <li>No posting private DMs or tickets in public.</li>
+          <li>No impersonating staff.</li>
+          <li>No real-money trading.</li>
+          <li>No advertising other servers or Discords.</li>
+          <li>No spamming chat or voice.</li>
+          <li>Admins may play, but admin tools are for moderation only.</li>
+          <li>Max 15 players per team.</li>
+        </ol>
+        <p style="color:var(--muted);margin:8px 0 0">Report cheaters or appeal bans: open a ticket in Discord with a clip or screenshots.<br>
+        Breaking the rules can get you a warning, timeout, or ban. - the TETANUS owner</p>
+      </details>
     </div>
   </section>
 
 
+  <div class="end-row">
   <section id="rustyloot">
     <h2>Free $2 + 3 Cases</h2>
     <div class="card rl-banner">
@@ -409,6 +422,7 @@
       <a class="btn primary" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">discord.gg/JgmybAbWrg</a>
     </div>
   </section>
+  </div>
 
 </main>
 
@@ -467,8 +481,9 @@
     var btn = this;
     function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy code"; }, 1800); }
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText("TETANUS").then(done, function(){});
-    } else {
+      navigator.clipboard.writeText("TETANUS").then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
       var ta = document.createElement("textarea");
       ta.value = "TETANUS"; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); done(); } catch (e) {}
@@ -511,6 +526,28 @@
       document.body.removeChild(ta);
     }
   });
+
+  /* Hide the wide-desktop mascot when it would cover mid-page or footer content. */
+  (function(){
+    var floatEl = document.querySelector(".sponsor-float");
+    if (!floatEl) return;
+    var watch = ["#connect", "#rust-update", "#rustyloot", "#discord", "footer"].map(function(s){ return document.querySelector(s); }).filter(Boolean);
+    function check(){
+      if (window.matchMedia && !window.matchMedia("(min-width:1200px)").matches) {
+        floatEl.classList.remove("no-mascot");
+        return;
+      }
+      var box = floatEl.getBoundingClientRect();
+      var hits = watch.some(function(el){
+        var r = el.getBoundingClientRect();
+        return r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.left + box.width;
+      });
+      floatEl.classList.toggle("no-mascot", hits);
+    }
+    window.addEventListener("scroll", check, {passive:true});
+    window.addEventListener("resize", check);
+    check();
+  })();
 </script>
 </body>
 </html>
