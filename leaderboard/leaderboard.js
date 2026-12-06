@@ -31,14 +31,26 @@
     }).then(function(d){cache[period]=d; return d;});
   }
 
-  function visibleCats(d){
-    return d.categories.filter(function(c){
-      return d.players.some(function(p){return p.score[c.id]>0;});
+  function catHasAnyStat(d, c){
+    return d.players.some(function(p){
+      if((p.score[c.id]||0)>0) return true;
+      return (c.columns||[]).some(function(col){
+        return col[0]!=='KD' && (p.s[col[0]]||0)>0;
+      });
     });
   }
+  function visibleCats(d){
+    // Hide a tab only when nobody has any stat in that category.
+    return d.categories.filter(function(c){ return catHasAnyStat(d, c); });
+  }
   function ranked(d, catId){
-    return d.players.filter(function(p){return p.score[catId]>0;}).sort(function(a,b){
-      return b.score[catId]-a.score[catId] || b.s.PVPKills-a.s.PVPKills || a.name.localeCompare(b.name);
+    // Every tracked player, including 0-score, so the table under the podium is full.
+    return d.players.slice().sort(function(a,b){
+      return (b.score[catId]-a.score[catId])
+        || ((b.s.PVPKills||0)-(a.s.PVPKills||0))
+        || ((b.s.KD||0)-(a.s.KD||0))
+        || ((a.s.Deaths||0)-(b.s.Deaths||0))
+        || a.name.localeCompare(b.name);
     });
   }
 

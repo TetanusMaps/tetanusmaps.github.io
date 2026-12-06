@@ -31,7 +31,8 @@ STATS = [
 ]
 
 # Leaderboard categories. score = max(0, sum(weight * stat)).
-# A category tab is hidden on the site when nobody has a score > 0 in it.
+# A category tab is hidden on the site only when nobody has any stat in that category.
+# Players with a 0 score are still listed (at the bottom) so every visible tab shows a full table.
 CATEGORIES = [
     {"id": "pvp", "label": "PvP",
      "weights": {"PVPKills": 10, "HeadShots": 5, "Deaths": -2},
