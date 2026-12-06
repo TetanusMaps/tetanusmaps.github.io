@@ -1,7 +1,8 @@
 name: Update leaderboard
 
 # Pulls ONE file (oxide/data/PlayerRanks.json) over read-only SFTP, converts it to public JSON,
-# and commits data/*.json only when something changed. Never touches any other server file.
+# and refreshes data/rust-news.json from the official Facepunch RSS feed at most once an hour.
+# Commits data/*.json only when something changed. Never touches any other server file.
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -69,6 +70,14 @@ jobs:
           python scripts/convert.py "${args[@]}"
           rm -f "$RUNNER_TEMP/PlayerRanks.json" "$RUNNER_TEMP/PlayerRanks.json.mtime"
 
+      - name: Refresh official Rust news (hourly at most)
+        if: steps.cfg.outputs.configured == 'true'
+        continue-on-error: true
+        run: |
+          extra=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then extra+=(--force); fi
+          python scripts/fetch_rust_news.py --out data/rust-news.json "${extra[@]}"
+
       - name: Commit if changed
         if: steps.cfg.outputs.configured == 'true'
         run: |
@@ -76,7 +85,15 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-          git commit -m "Leaderboard data update"
+          msg="Leaderboard data update"
+          if git diff --cached --name-only | grep -qx data/rust-news.json; then
+            if git diff --cached --name-only | grep -vqx data/rust-news.json; then
+              msg="Leaderboard and Rust news update"
+            else
+              msg="Rust news update"
+            fi
+          fi
+          git commit -m "$msg"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep 5
