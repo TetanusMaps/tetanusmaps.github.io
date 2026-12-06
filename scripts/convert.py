@@ -23,13 +23,10 @@ EXCLUDE_IDS = {"76561198040633460"}
 
 # Whitelisted counters copied from Player Ranks (everything else is dropped).
 STATS = [
-    "PVPKills", "Deaths", "HeadShots", "SleepersKilled", "Suicides",
+    "PVPKills", "Deaths", "HeadShots",
     "NPCKills", "PVEKills", "HeliKills", "APCKills",
-    "ResourcesGathered", "PlantsGathered", "FishCaught", "BarrelsDestroyed",
     "BulletsFired", "ArrowsFired",
-    "ExplosivesThrown", "RocketsLaunched", "MLRSFired",
-    "StructuresBuilt", "StructuresUpgraded", "ItemsDeployed", "EntitiesRepaired",
-    "ItemsCrafted", "StructuresDemolished",
+    "ExplosivesThrown", "RocketsLaunched", "MLRSFired", "StructuresDemolished",
     "WeaponTrapsDestroyed",
 ]
 
@@ -40,10 +37,6 @@ CATEGORIES = [
      "weights": {"PVPKills": 10, "HeadShots": 5, "Deaths": -2},
      "desc": "Score = 10 x kills + 5 x headshots - 2 x deaths (never below 0).",
      "columns": [["PVPKills", "Kills"], ["Deaths", "Deaths"], ["KD", "K/D"], ["HeadShots", "Headshots"]]},
-    {"id": "resources", "label": "Resources",
-     "weights": {"ResourcesGathered": 1, "PlantsGathered": 5, "FishCaught": 25},
-     "desc": "Score = resources gathered + 5 x plants gathered + 25 x fish caught.",
-     "columns": [["ResourcesGathered", "Resources"], ["PlantsGathered", "Plants"], ["FishCaught", "Fish"], ["BarrelsDestroyed", "Barrels"]]},
     {"id": "weapons", "label": "Weapons",
      "weights": {"BulletsFired": 1, "ArrowsFired": 2},
      "desc": "Score = bullets fired + 2 x arrows fired.",
@@ -52,10 +45,6 @@ CATEGORIES = [
      "weights": {"NPCKills": 5, "PVEKills": 2, "HeliKills": 50, "APCKills": 50},
      "desc": "Score = 5 x NPC kills + 2 x animal kills + 50 x helicopter kills + 50 x Bradley kills.",
      "columns": [["NPCKills", "NPC kills"], ["PVEKills", "Animals"], ["HeliKills", "Heli"], ["APCKills", "Bradley"]]},
-    {"id": "building", "label": "Building",
-     "weights": {"StructuresBuilt": 1, "StructuresUpgraded": 2, "ItemsDeployed": 1, "EntitiesRepaired": 1},
-     "desc": "Score = structures built + 2 x upgrades + items deployed + entities repaired.",
-     "columns": [["StructuresBuilt", "Built"], ["StructuresUpgraded", "Upgraded"], ["ItemsDeployed", "Deployed"], ["EntitiesRepaired", "Repaired"]]},
     {"id": "traps", "label": "Traps",
      "weights": {"WeaponTrapsDestroyed": 10},
      "desc": "Score = 10 x turrets and shotgun traps destroyed.",
