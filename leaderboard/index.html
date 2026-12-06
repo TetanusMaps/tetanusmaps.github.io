@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard | TETANUS No BP Wipe</title>
+<meta name="description" content="Live TETANUS PvP leaderboard: kills, deaths, K/D, headshots, resources, raiding and more. This wipe and all time.">
+<meta property="og:title" content="TETANUS Leaderboard">
+<meta property="og:description" content="Top players on the TETANUS No BP Wipe Rust server.">
+<meta property="og:image" content="../assets/header.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="leaderboard.css">
+</head>
+<body>
+<nav class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34"><span>TETANUS</span></a>
+    <div class="links">
+      <a href="../">Home</a>
+      <a class="on" href="./">Leaderboard</a>
+      <a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="head">
+    <h1>Leaderboard</h1>
+    <p class="sub">TETANUS No BP Wipe &bull; <span id="updated" class="updated">Loading&hellip;</span></p>
+  </header>
+
+  <div class="tabs period" id="periodTabs" role="tablist" aria-label="Period">
+    <button class="tab on" data-period="wipe" role="tab">This Wipe</button>
+    <button class="tab" data-period="all" role="tab">All Time</button>
+  </div>
+
+  <div class="tabs cats" id="catTabs" role="tablist" aria-label="Category"></div>
+
+  <div class="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+           placeholder="Search player name or Steam ID" aria-label="Search player name or Steam ID">
+  </div>
+
+  <noscript><p class="empty">The leaderboard needs JavaScript.</p></noscript>
+  <p id="empty" class="empty" hidden></p>
+
+  <section id="podium" class="podium" aria-label="Top 3"></section>
+
+  <div class="tablewrap" id="tableWrap" hidden>
+    <table id="tbl">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="more" id="moreWrap" hidden><button id="more" class="btn ghost" type="button">Show more</button></div>
+
+  <details class="how">
+    <summary>How scores work</summary>
+    <ul id="formulas"></ul>
+    <p>Admins and players who opted out (<code>/pr optout</code>) are not listed. Stats come from the server's Player Ranks data and refresh about every 15 minutes. &ldquo;All Time&rdquo; adds up every archived wipe plus the current one.</p>
+  </details>
+</main>
+
+<footer><div class="wrap">TETANUS No BP Wipe &bull; <a href="../">Back to the server page</a></div></footer>
+<script src="leaderboard.js"></script>
+</body>
+</html>

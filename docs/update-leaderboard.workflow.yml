@@ -1,0 +1,84 @@
+name: Update leaderboard
+
+# Pulls ONE file (oxide/data/PlayerRanks.json) over read-only SFTP, converts it to public JSON,
+# and commits data/*.json only when something changed. Never touches any other server file.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      archive_label:
+        description: "Wipe day only: archive the current stats into All Time under this label (e.g. 2027-01-07)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_PORT: ${{ secrets.SFTP_PORT }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_REMOTE_PATH: ${{ vars.SFTP_REMOTE_PATH }}
+      SFTP_HOSTKEY_SHA256: ${{ vars.SFTP_HOSTKEY_SHA256 }}
+      STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+    steps:
+      - name: Check secrets
+        id: cfg
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$SFTP_PASSWORD" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SFTP_HOST / SFTP_USER / SFTP_PASSWORD (and SFTP_PORT) repo secrets are not set yet."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then exit 1; fi
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.configured == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.configured == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install paramiko
+        if: steps.cfg.outputs.configured == 'true'
+        run: pip install --quiet paramiko
+
+      - name: Fetch PlayerRanks.json (read-only, single file)
+        if: steps.cfg.outputs.configured == 'true'
+        run: python scripts/fetch_playerranks.py --out "$RUNNER_TEMP/PlayerRanks.json"
+
+      - name: Convert to public JSON
+        if: steps.cfg.outputs.configured == 'true'
+        env:
+          ARCHIVE_LABEL: ${{ github.event.inputs.archive_label }}
+        run: |
+          args=(--input "$RUNNER_TEMP/PlayerRanks.json" --mtime "$(cat "$RUNNER_TEMP/PlayerRanks.json.mtime")" --out data)
+          if [ -n "$ARCHIVE_LABEL" ]; then args+=(--archive-label "$ARCHIVE_LABEL"); fi
+          python scripts/convert.py "${args[@]}"
+          rm -f "$RUNNER_TEMP/PlayerRanks.json" "$RUNNER_TEMP/PlayerRanks.json.mtime"
+
+      - name: Commit if changed
+        if: steps.cfg.outputs.configured == 'true'
+        run: |
+          git config user.name "tetanus-leaderboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Leaderboard data update"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
