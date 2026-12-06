@@ -55,7 +55,7 @@
   }
   .hero-grid{
     display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(16px,3vw,64px); align-items:center;
-    min-height:min(calc(100dvh - 52px), 1100px); padding:clamp(24px,4vh,56px) 0;
+    min-height:calc(100dvh - 52px); padding:clamp(24px,4vh,56px) 0;
   }
   .hero-copy{display:flex; flex-direction:column; align-items:flex-start}
   .tag{display:inline-block; padding:5px 14px; border:1px solid var(--rust); color:var(--rust2);
@@ -74,32 +74,58 @@
   .hero-copy .actions{margin-top:clamp(14px,2.2vh,24px)}
   .hero-copy .btn{font-size:clamp(14px,.85vw,19px); padding:clamp(12px,1vw,20px) clamp(16px,1.2vw,28px)}
 
-  /* free-cases promo, tidy strip inside the hero */
-  a.hero-promo{
-    display:flex; align-items:center; gap:14px; width:100%; max-width:clamp(420px,40vw,980px);
-    margin-top:clamp(14px,2.2vh,24px); padding:10px 16px 10px 10px; text-decoration:none; color:inherit;
-    background:linear-gradient(90deg, rgba(226,98,27,.22), rgba(13,11,10,.7)); border:1px solid rgba(226,98,27,.5); border-radius:14px;
+  /* brand art: large logo on a vignette of the site banner */
+  .hero-stage{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    align-self:stretch; min-height:280px;
   }
-  a.hero-promo:hover{border-color:var(--rust2)}
-  .hero-promo .hp-copy{min-width:0; display:flex; flex-direction:column; gap:1px}
-  .hero-promo .hp-reward{font-size:clamp(18px,1.6vw,36px); line-height:1.05; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:var(--rust2)}
-  .hero-promo .hp-sub{font-size:clamp(12px,.95vw,20px); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
-  .hero-promo .hp-legal{font-size:11px; color:var(--muted)}
-  .hero-promo .hp-go{margin-left:auto; flex:none; font-size:12px; padding:9px 12px}
+  .brand-plate{
+    position:absolute; inset:4% 0; border-radius:24px; pointer-events:none;
+    background:url("assets/header.jpg") center/cover no-repeat;
+    opacity:.5; filter:saturate(1.08) brightness(.6);
+    -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 22%, transparent 74%);
+    mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 22%, transparent 74%);
+  }
+  .brand-glow{
+    position:absolute; left:50%; top:50%; width:84%; aspect-ratio:1; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(226,98,27,.34) 0%, transparent 68%);
+    pointer-events:none;
+  }
+  .brand-logo{
+    position:relative; z-index:2;
+    width:min(92%, 680px); height:auto;
+    filter:drop-shadow(0 20px 36px rgba(0,0,0,.75)) drop-shadow(0 0 28px rgba(226,98,27,.4));
+  }
 
-  /* mascot stage */
-  .hero-stage{position:relative; display:flex; justify-content:center; align-items:flex-end; align-self:stretch; min-height:320px}
-  .mascot{
-    position:relative; z-index:2; height:clamp(320px, 76dvh, 1050px); width:auto; max-width:100%; object-fit:contain; object-position:center bottom;
-    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%); mask-image:linear-gradient(180deg,#000 80%,transparent 100%);
+  /* corner RustyLoot promo (mascot + crate) */
+  .sponsor-float{
+    position:fixed; right:18px; bottom:16px; z-index:40;
+    width:min(340px, calc(100vw - 36px));
+    display:flex; flex-direction:column; align-items:center;
+    pointer-events:none;
+    filter:drop-shadow(0 16px 28px rgba(0,0,0,.65));
+  }
+  .sponsor-float.dismissed{display:none}
+  .sponsor-art{
+    position:relative; height:clamp(220px, 14vw, 260px); width:100%;
+    display:flex; align-items:flex-end; justify-content:center;
+    pointer-events:none; margin-bottom:-8px;
+  }
+  .sponsor-float .mascot{
+    position:relative; z-index:2; height:100%; width:auto; max-width:100%;
+    object-fit:contain; object-position:center bottom; display:block;
     transform-origin:50% 100%;
     animation:mascot-float 5.5s ease-in-out infinite, mascot-glow 3.2s ease-in-out infinite;
   }
-  .stage-ring{position:absolute; left:50%; bottom:4%; width:min(92%,760px); aspect-ratio:1; transform:translateX(-50%); border-radius:50%; z-index:1;
-    background:radial-gradient(circle, rgba(226,98,27,.38) 0%, rgba(226,98,27,.12) 45%, transparent 68%); animation:ring-pulse 3.2s ease-in-out infinite}
+  .sponsor-float .stage-ring{
+    position:absolute; left:50%; bottom:2%; width:min(88%, 280px); aspect-ratio:1;
+    transform:translateX(-50%); border-radius:50%; z-index:1; pointer-events:none;
+    background:radial-gradient(circle, rgba(226,98,27,.4) 0%, rgba(226,98,27,.12) 45%, transparent 68%);
+    animation:ring-pulse 3.2s ease-in-out infinite;
+  }
   .embers{position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden}
-  .embers i{position:absolute; bottom:6%; width:6px; height:6px; border-radius:50%; background:var(--rust2); opacity:0;
-            box-shadow:0 0 10px 2px rgba(255,138,61,.8); animation:ember 6s linear infinite}
+  .embers i{position:absolute; bottom:8%; width:5px; height:5px; border-radius:50%; background:var(--rust2); opacity:0;
+            box-shadow:0 0 10px 2px rgba(255,138,61,.8); animation:ember 5.5s linear infinite}
   .embers i:nth-child(1){left:18%; animation-delay:0s}
   .embers i:nth-child(2){left:30%; animation-delay:1.4s; width:4px; height:4px}
   .embers i:nth-child(3){left:44%; animation-delay:2.8s}
@@ -110,18 +136,44 @@
   .embers i:nth-child(8){left:64%; animation-delay:5.1s; width:3px; height:3px}
   @keyframes mascot-float{
     0%,100%{transform:translateY(0) rotate(-.6deg)}
-    50%{transform:translateY(-14px) rotate(.8deg)}
+    50%{transform:translateY(-10px) rotate(.8deg)}
   }
   @keyframes mascot-glow{
-    0%,100%{filter:drop-shadow(0 0 14px rgba(226,98,27,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.6))}
-    50%{filter:drop-shadow(0 0 34px rgba(255,138,61,.7)) drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+    0%,100%{filter:drop-shadow(0 0 14px rgba(226,98,27,.35)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+    50%{filter:drop-shadow(0 0 28px rgba(255,138,61,.7)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
   }
   @keyframes ring-pulse{0%,100%{opacity:.75; transform:translateX(-50%) scale(1)} 50%{opacity:1; transform:translateX(-50%) scale(1.06)}}
   @keyframes ember{
     0%{transform:translateY(0) translateX(0); opacity:0}
     12%{opacity:.95}
-    100%{transform:translateY(-62dvh) translateX(26px); opacity:0}
+    100%{transform:translateY(-200px) translateX(16px); opacity:0}
   }
+  .sponsor-box{position:relative; width:100%; pointer-events:none}
+  .sponsor-close{
+    pointer-events:auto; position:absolute; top:8px; right:8px; z-index:5;
+    width:26px; height:26px; border-radius:50%; padding:0;
+    background:rgba(8,6,5,.88); border:1px solid var(--line); color:var(--cream);
+    font-size:18px; line-height:1; font-weight:700;
+  }
+  .sponsor-close:hover{border-color:var(--rust2); color:#fff}
+  a.sponsor-card{
+    pointer-events:auto; display:flex; align-items:center; gap:10px;
+    background:#000; border:1px solid rgba(255,255,255,.14); border-bottom:0;
+    padding:10px 36px 10px 12px; text-decoration:none; color:inherit;
+    border-radius:12px 12px 0 0;
+  }
+  a.sponsor-card:hover .sponsor-reward{filter:brightness(1.08)}
+  .sponsor-copy{min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:3px}
+  .sponsor-reward{font-size:clamp(16px,1.5vw,22px); line-height:1.05; font-weight:900;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--rust2)}
+  .sponsor-sub{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cream)}
+  .sponsor-go{margin-top:4px; font-size:11px; padding:7px 12px}
+  .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
+    background:#000; border:1px solid rgba(255,255,255,.14); border-top:0; padding:5px 12px 7px;
+    border-radius:0 0 12px 12px}
+  .sponsor-legal a{color:var(--muted)}
+  @media (min-width:900px){ footer{padding-bottom:300px} }
+
 
   /* ---------- INFO CARDS ---------- */
   .info{padding:clamp(22px,3vw,44px) 0 clamp(10px,2vw,24px)}
@@ -316,20 +368,35 @@
   section.rust-update{margin-top:clamp(16px,2vw,32px)}
 
   @media (max-width:899px){
-    .hero-grid{grid-template-columns:1fr; min-height:0; padding-top:12px}
-    .hero-stage{order:-1; min-height:0; height:clamp(200px,31dvh,300px)}
-    .mascot{height:100%; -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%); mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
-    .embers i{animation-name:ember-sm}
+    .hero-grid{grid-template-columns:1fr; min-height:0; padding:8px 0 16px}
+    .hero-stage{order:-1; min-height:0; height:auto; padding:2px 0 0}
+    .brand-logo{width:min(48%, 150px)}
     .hero::after{background:radial-gradient(ellipse 80% 40% at 50% 14%, rgba(226,98,27,.34), transparent 70%), linear-gradient(180deg, rgba(13,11,10,.35), rgba(13,11,10,.9) 70%, var(--bg))}
-    h1{font-size:clamp(44px,13vw,72px)}
+    h1{font-size:clamp(40px,12vw,64px); margin:8px 0 0}
+    .sub{margin:8px 0 0}
+    .connect-box{margin-top:12px; padding:12px}
+    .hero-copy .actions{margin-top:12px}
+    .sponsor-float{margin-top:4px}
     .actions .btn{flex:1 1 140px}
     .ru-inner{width:calc(100% - 36px)}
+    /* in-flow dismissible bar after the hero; mascot hidden so it never blocks content */
+    .sponsor-float{
+      position:relative; right:auto; bottom:auto; left:auto;
+      width:auto; margin:-8px 18px 18px; align-items:stretch;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
+    }
+    .sponsor-art, .sponsor-float .stage-ring, .sponsor-float .embers{display:none}
+    .sponsor-close{top:8px; right:8px}
+    a.sponsor-card{border-radius:12px; padding:10px 40px 10px 12px; border-bottom:1px solid rgba(255,255,255,.14)}
+    .sponsor-legal{display:none}
+    .sponsor-go{display:none}
+    .sponsor-reward{font-size:16px}
+    .sponsor-crate{width:56px}
+    .hero-grid{padding-bottom:24px}
   }
-  @keyframes ember-sm{0%{transform:translateY(0);opacity:0} 15%{opacity:.9} 100%{transform:translateY(-200px) translateX(14px);opacity:0}}
   @media (max-width:720px){
     .rl-banner{display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:10px}
     .rl-crate{width:min(140px,46vw); margin:0 0 2px}
-    .hero-promo .hp-go{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     .mascot,.stage-ring,.embers i,.crate-anim,.crate-shine{animation:none !important}
@@ -362,28 +429,38 @@
         <a class="btn ghost" href="leaderboard/">Leaderboard</a>
         <a class="btn ghost" href="#rustyloot" title="Free $2 + 3 Cases with code TETANUS on RustyLoot">Free $2 + 3 Cases</a>
       </div>
-
-      <a class="hero-promo" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored" aria-label="RustyLoot offer: free $2 and 3 cases with code TETANUS">
-        <div class="crate-wrap crate-anim sponsor-crate" aria-hidden="true">
-          <img src="assets/tetanus-loot-crate.png" alt="">
-          <span class="crate-shine"></span>
-        </div>
-        <div class="hp-copy">
-          <span class="hp-reward">FREE $2 + 3 CASES</span>
-          <span class="hp-sub">Use code TETANUS &middot; plus active rakeback</span>
-          <span class="hp-legal">18+ only. Gamble responsibly.</span>
-        </div>
-        <span class="btn primary hp-go">Open RustyLoot</span>
-      </a>
     </div>
 
-    <div class="hero-stage" aria-hidden="false">
-      <div class="stage-ring"></div>
-      <img class="mascot" src="assets/sponsor-mascot.png" width="853" height="1130" alt="TETANUS hazmat skull mascot holding a TETANUS sign" fetchpriority="high">
-      <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-stage">
+      <div class="brand-plate" aria-hidden="true"></div>
+      <div class="brand-glow" aria-hidden="true"></div>
+      <img class="brand-logo" src="assets/logo-clear.png" width="256" height="256" alt="TETANUS logo" fetchpriority="high">
     </div>
   </div>
 </header>
+
+<aside class="sponsor-float" id="sponsor-float" aria-label="RustyLoot offer: free $2 and 3 cases with code TETANUS">
+  <div class="sponsor-art" aria-hidden="true">
+    <div class="stage-ring"></div>
+    <img class="mascot" src="assets/sponsor-mascot.png" width="853" height="1130" alt="">
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="sponsor-box">
+    <button type="button" class="sponsor-close" id="sponsor-close" aria-label="Dismiss this offer">&times;</button>
+    <a class="sponsor-card" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">
+      <div class="crate-wrap crate-anim sponsor-crate" aria-hidden="true">
+        <img src="assets/tetanus-loot-crate.png" alt="">
+        <span class="crate-shine"></span>
+      </div>
+      <div class="sponsor-copy">
+        <span class="sponsor-reward">FREE $2 + 3 CASES</span>
+        <span class="sponsor-sub">Use code TETANUS</span>
+        <span class="btn primary sponsor-go">Open RustyLoot</span>
+      </div>
+    </a>
+    <p class="sponsor-legal">18+ only. Gamble responsibly. <a href="#rustyloot">Details</a>.</p>
+  </div>
+</aside>
 
 <main>
 
@@ -556,8 +633,6 @@
   Not affiliated with Facepunch Studios. Partner offer is 18+ only; gamble responsibly.
 </footer>
 
-
-
 <script>
   // Thursday, January 7, 2027, 11:00 AM Pacific Standard Time (UTC-8) = 19:00 UTC
   var target = Date.UTC(2027, 0, 7, 19, 0, 0);
@@ -633,6 +708,23 @@
     }
   });
 
+
+  /* Dismiss the corner RustyLoot promo for this tab. */
+  (function(){
+    var el = document.getElementById("sponsor-float");
+    var btn = document.getElementById("sponsor-close");
+    if (!el || !btn) return;
+    try {
+      if (sessionStorage.getItem("tetanus.sponsor.dismissed") === "1") {
+        el.classList.add("dismissed");
+        return;
+      }
+    } catch (e) {}
+    btn.addEventListener("click", function(){
+      el.classList.add("dismissed");
+      try { sessionStorage.setItem("tetanus.sponsor.dismissed", "1"); } catch (e) {}
+    });
+  })();
 
   /* Map: click opens the full-size image in a lightbox (the plain link still opens the file if JS is off). */
   (function(){
