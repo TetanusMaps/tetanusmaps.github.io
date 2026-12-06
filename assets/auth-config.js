@@ -8,5 +8,5 @@
 //        "https://login.tetanus.gg"                            (phase 2)
 window.TETANUS_AUTH = {
   enabled: false,
-  api: ""
+  api: "https://tetanus-steam-login.tetanus-rust.workers.dev"
 };
