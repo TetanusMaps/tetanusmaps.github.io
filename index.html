@@ -59,15 +59,19 @@
   .feat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px}
   .feat h3{margin:0 0 4px; color:var(--rust2); font-size:14px; text-transform:uppercase; letter-spacing:.05em}
   .feat p{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
-  /* map */
-  .map{display:grid; grid-template-columns:1fr; gap:12px; align-items:center}
-  .map img{width:100%; max-height:240px; object-fit:cover; object-position:center; border-radius:12px; border:1px solid var(--line); display:block}
+  /* map — full image at its natural aspect ratio, no crop */
+  .map{display:grid; grid-template-columns:1fr; gap:14px}
+  .map-link{display:block; width:min(100%, 720px); margin:0 auto; line-height:0}
+  .map img{width:100%; height:auto; object-fit:contain; border-radius:12px; border:1px solid var(--line); display:block}
+  .map-link:hover img{filter:brightness(1.05)}
+  .map .map-caption{width:min(100%, 720px); margin:0 auto}
   .map p{margin:0 0 8px}
   .map p:last-child{margin:0}
-  /* why + map share a row on desktop */
+  #map{padding-bottom:24px}
+  @media (min-width:1200px){
+    #map{padding-bottom:180px}
+  }
   @media (min-width:900px){
-    .split-row{display:grid; grid-template-columns:1.15fr .85fr; gap:20px; align-items:start; padding:18px 0}
-    .split-row > section{padding:0}
     .grid{grid-template-columns:repeat(2,1fr)}
   }
   /* rustyloot + discord share a row on desktop */
@@ -336,7 +340,6 @@
     </div>
   </section>
 
-  <div class="split-row">
   <section id="why">
     <h2>Why TETANUS</h2>
     <div class="grid">
@@ -354,14 +357,15 @@
   <section id="map">
     <h2>Africa 6000 Map</h2>
     <div class="card map">
-      <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map">
-      <div>
+      <a class="map-link" href="assets/africa-map-web.jpg" target="_blank" rel="noopener" title="Open the full-size map">
+        <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map" width="1400" height="1400">
+      </a>
+      <div class="map-caption">
         <p>The current wipe runs on our custom <b>Africa 6000</b> map: the shape of Africa, surrounded by ocean, with desert in the north, green savanna and jungle through the middle and south, and a snowy peak.</p>
         <p style="color:var(--muted)">Wiped Thursday, December 3, 2026. Next map wipe Thursday, January 7, 2027.</p>
       </div>
     </div>
   </section>
-  </div>
 
   <section id="rules">
     <h2>Server Rules</h2>
