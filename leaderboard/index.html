@@ -20,6 +20,7 @@
       <a class="on" href="./">Leaderboard</a>
       <a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a>
     </div>
+    <div data-steam-auth-slot></div>
   </div>
 </nav>
 
@@ -28,6 +29,8 @@
     <h1>Leaderboard</h1>
     <p class="sub">TETANUS No BP Wipe &bull; <span id="updated" class="updated">Loading&hellip;</span></p>
   </header>
+
+  <section id="mine" class="mine" aria-label="Your stats" hidden></section>
 
   <div class="tabs period" id="periodTabs" role="tablist" aria-label="Period">
     <button class="tab on" data-period="wipe" role="tab">This Wipe</button>
@@ -62,6 +65,8 @@
 </main>
 
 <footer><div class="wrap">TETANUS No BP Wipe &bull; <a href="../">Back to the server page</a></div></footer>
+<script src="../assets/auth-config.js"></script>
+<script src="../assets/auth.js"></script>
 <script src="leaderboard.js"></script>
 </body>
 </html>

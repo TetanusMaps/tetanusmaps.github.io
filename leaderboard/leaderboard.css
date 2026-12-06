@@ -79,6 +79,29 @@ tr.top3 td:first-child{color:var(--gold)}
 .how li{margin:4px 0}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;margin-top:30px;color:var(--muted);text-align:center;font-size:14px}
 
+/* signed-in: my stats */
+.mine{margin:16px 0 4px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--rust);border-radius:14px;padding:14px 16px}
+.mine[hidden]{display:none}
+.mine-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mine-who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;min-width:0}
+.mine-who .avatar{width:42px;height:42px}
+.mine-who .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.mine-title{display:flex;flex-direction:column;line-height:1.2;margin-right:auto}
+.mine-title b{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust2)}
+.mine-title span{color:var(--muted);font-size:13px}
+.mine-jump{padding:8px 14px}
+.mine-none{margin:10px 0 0;color:var(--muted)}
+.mine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}
+.mine-grid div{background:#0f0c0b;border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.mine-grid b{display:block;font-size:18px}
+.mine-grid span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+tbody tr.me{background:rgba(226,98,27,.16);box-shadow:inset 3px 0 0 var(--rust2)}
+tbody tr.me td:nth-child(2) .n{color:#fff}
+.pod.me{outline:2px solid var(--rust2);outline-offset:2px}
+tr.flash,.pod.flash{animation:meflash 1.8s ease-out 1}
+@keyframes meflash{0%,40%{filter:brightness(1.6)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){tr.flash,.pod.flash{animation:none}}
+
 @media (max-width:720px){
   .podium{grid-template-columns:1fr;gap:12px;margin-top:20px}
   .pod,.pod.r1{padding-top:44px;padding-bottom:14px}
