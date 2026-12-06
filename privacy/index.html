@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | TETANUS No BP Wipe</title>
+<meta name="description" content="What the TETANUS website keeps when you sign in through Steam.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../leaderboard/leaderboard.css">
+<style>
+  .doc{max-width:760px;margin:0 auto;padding:10px 0 20px}
+  .doc h2{margin:26px 0 6px;font-size:20px;color:var(--rust2)}
+  .doc p,.doc li{color:var(--cream)}
+  .doc li{margin:6px 0}
+  .doc .note{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34"><span>TETANUS</span></a>
+    <div class="links">
+      <a href="../">Home</a>
+      <a href="../leaderboard/">Leaderboard</a>
+      <a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="head"><h1>Privacy</h1><p class="sub">Signing in with Steam on the TETANUS site</p></header>
+  <div class="doc">
+    <h2>What we keep</h2>
+    <p>When you sign in through Steam we keep exactly three things from your public Steam profile:</p>
+    <ul>
+      <li>your <b>SteamID64</b> (the 17-digit number in your profile link),</li>
+      <li>your <b>Steam display name</b>,</li>
+      <li>your <b>avatar picture link</b>.</li>
+    </ul>
+    <p>No email, no real name, no friends list, no game library, and no IP address is stored by the site.</p>
+
+    <h2>Where it lives</h2>
+    <p>Those three items are kept inside a signed sign-in token in <b>your own browser</b> (site storage, or a secure cookie on tetanus.gg). We do not run a database of players. The small sign-in service only remembers single-use sign-in IDs for a few minutes so a login cannot be replayed, and those are not tied to your name.</p>
+
+    <h2>What it is used for</h2>
+    <p>Only to recognise you on the site, for example to highlight your own row and show your stats on the leaderboard. Nothing is sold, shared or used for marketing.</p>
+
+    <h2>Your Steam password</h2>
+    <p>You log in on Steam's own page (steamcommunity.com). TETANUS never sees or stores your Steam password.</p>
+
+    <h2>Removing it</h2>
+    <p>Choose <b>Sign out</b> in the menu next to your name. That deletes the token from this browser. Sessions also expire by themselves after 30 days. Clearing this site's data in your browser does the same.</p>
+
+    <h2>The leaderboard itself</h2>
+    <p>The leaderboard is separate from sign-in. It shows in-game stats from the server's Player Ranks data for everyone who has played. Players can opt out in game with <code>/pr optout</code>.</p>
+
+    <h2>Who is involved</h2>
+    <p>Steam (Valve) handles the login. Cloudflare runs the sign-in service and GitHub Pages hosts this site; each may process technical request data under its own policy. This site is not affiliated with or endorsed by Valve or Steam.</p>
+    <p class="note">Questions or want your data removed? Ask in our <a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a>.</p>
+  </div>
+</main>
+<footer><div class="wrap">TETANUS No BP Wipe &bull; <a href="../">Back to the server page</a></div></footer>
+</body>
+</html>

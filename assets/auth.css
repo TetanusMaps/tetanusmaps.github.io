@@ -1,0 +1,29 @@
+/* Steam sign-in control. Loaded by auth.js only when the feature is enabled. */
+.sa{position:relative;display:flex;align-items:center;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sa a.sa-btn{display:inline-flex;line-height:0;border-radius:4px}
+.sa a.sa-btn:focus-visible,.sa .sa-me:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}
+.sa a.sa-btn img{display:block;width:180px;height:35px}
+.sa a.sa-btn.sa-text{line-height:1.2;padding:8px 12px;background:#1b2838;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.sa .sa-me{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#171311;color:#efe3cf;border:1px solid #3a2a22;
+  border-radius:999px;padding:4px 12px 4px 4px;font:inherit;font-size:14px;font-weight:700;max-width:230px}
+.sa .sa-me:hover{border-color:#e2621b}
+.sa .sa-av{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#3a2a22,#1f1916);color:#ff8a3d;font-weight:800;font-size:13px}
+.sa .sa-av img{width:100%;height:100%;object-fit:cover;display:block}
+.sa .sa-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa .sa-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:210px;background:#171311;border:1px solid #3a2a22;border-radius:12px;
+  padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.sa .sa-menu[hidden]{display:none}
+.sa .sa-menu p{margin:0;padding:8px 10px;font-size:12px;color:#b3a497}
+.sa .sa-menu a,.sa .sa-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#efe3cf;font:inherit;font-size:14px;font-weight:600;
+  padding:9px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+.sa .sa-menu a:hover,.sa .sa-menu button:hover{background:rgba(226,98,27,.14)}
+/* home page: slim strip above the hero (nothing overlaps the banner or the countdown) */
+.sa-strip{display:flex;justify-content:flex-end;padding:8px 14px;background:#0d0b0a;border-bottom:1px solid #3a2a22}
+.sa-toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;max-width:min(92vw,460px);background:#171311;color:#efe3cf;
+  border:1px solid #e2621b;border-radius:10px;padding:10px 16px;font:600 14px/1.4 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+@media (max-width:640px){
+  /* leaderboard nav: let the sign-in control drop to its own row instead of squeezing the links */
+  .topbar .bar{flex-wrap:wrap}
+  .topbar .bar .sa{order:3;width:100%;justify-content:flex-end}
+}
