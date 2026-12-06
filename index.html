@@ -141,7 +141,7 @@
     .ru-actions .btn{flex:1 1 140px}
   }
 
-  /* RustyLoot promo (preview only — not live) */
+  /* RustyLoot affiliate promo */
   .rl-banner{display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center}
   .rl-kicker{display:inline-block; margin:0 0 8px; padding:4px 10px; border:1px solid var(--rust);
              color:var(--rust2); letter-spacing:.16em; font-size:11px; text-transform:uppercase; border-radius:999px}
@@ -242,8 +242,9 @@
     .wipe-float{top:8px; left:8px; width:min(220px, calc(100% - 16px)); padding:8px}
     .wipe-float .count b{font-size:18px}
     footer{padding-bottom:150px}
-    .rl-banner{grid-template-columns:1fr; justify-items:center; text-align:center}
-    .rl-crate{width:min(160px,50vw)}
+    .rl-banner{display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:14px}
+    .rl-crate{width:min(160px,50vw); margin:0 0 2px}
+    #rustyloot{padding-bottom:24px}
     .map{grid-template-columns:1fr}
     .count{gap:8px}
   }
