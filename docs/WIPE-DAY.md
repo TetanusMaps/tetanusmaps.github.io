@@ -27,8 +27,9 @@ Notes
 # Setup reference
 
 Repo secrets: `SFTP_HOST`, `SFTP_PORT`, `SFTP_USER`, `SFTP_PASSWORD` (Shockbyte panel > Files > SFTP
-Connect; the password is the panel password). Optional: `STEAM_API_KEY` (Steam avatars; without it
-the page shows a letter avatar).
+Connect; the password is the panel password). Optional: `STEAM_API_KEY` (faster batch avatar lookup via GetPlayerSummaries).
+Avatars are also fetched from each player's public Steam profile XML, with no key required.
+Letter avatars are used when a profile is private or the picture cannot be read.
 Optional repo variables (Settings > Secrets and variables > Actions > Variables):
 `SFTP_REMOTE_PATH` (default `oxide/data/PlayerRanks.json`), `SFTP_HOSTKEY_SHA256` (pin the host key).
 The fetch script can only ever download a file named `PlayerRanks.json`.

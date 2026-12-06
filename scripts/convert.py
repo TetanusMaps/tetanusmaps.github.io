@@ -4,7 +4,7 @@
 Writes (under --out, default ./data):
   this-wipe.json   current Player Ranks data (this wipe)
   all-time.json    archived wipe snapshots (data/archive/*.json) + current data
-  avatars.json     Steam avatar URL cache (only filled when STEAM_API_KEY is set)
+  avatars.json     Steam avatar URL cache (public profile XML; Steam API if STEAM_API_KEY is set)
 
 Only a whitelist of numeric stats plus Steam ID + display name is ever written.
 IPs, last-login dates, online status, clan, opt-out data and everything else in
@@ -15,7 +15,7 @@ Usage:
   convert.py --input PlayerRanks.json --mtime ... --archive-label 2027-01-07   (wipe day)
   convert.py            (no input: rebuild from archives only / empty seed)
 """
-import argparse, glob, hashlib, json, os, sys, time, urllib.parse, urllib.request
+import argparse, glob, hashlib, json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 # Never shown on the leaderboard (Daniel / LOCUTUS). Extra IDs: env EXCLUDE_IDS=id1,id2
@@ -55,7 +55,9 @@ CATEGORIES = [
      "columns": [["ExplosivesThrown", "Explosives"], ["RocketsLaunched", "Rockets"], ["MLRSFired", "MLRS"], ["StructuresDemolished", "Demolished"]]},
 ]
 
-AVATAR_REFRESH_SECONDS = 7 * 24 * 3600
+AVATAR_REFRESH_SECONDS = 24 * 3600
+STEAM_XML_DELAY = 0.25
+STEAM_UA = "TETANUS-leaderboard/1.0 (https://tetanusmaps.github.io/leaderboard/)"
 
 
 def to_int(v):
@@ -141,29 +143,122 @@ def cats_meta():
     return [{"id": c["id"], "label": c["label"], "desc": c["desc"], "columns": c["columns"]} for c in CATEGORIES]
 
 
-def refresh_avatars(path, ids):
+def valid_avatar_url(url):
     try:
-        with open(path, "r", encoding="utf-8") as f:
-            cache = json.load(f)
+        p = urllib.parse.urlparse(url)
     except Exception:
-        cache = {}
+        return False
+    host = (p.hostname or "").lower()
+    return p.scheme == "https" and (host.endswith(".steamstatic.com") or host == "steamstatic.com")
+
+
+def avatar_from_xml(body):
+    """Return a CDN URL, '' if the profile has no picture, or None if the body is not usable XML."""
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        return None
+    tag = root.tag.split("}")[-1].lower()
+    if tag != "profile":
+        return None
+    prefer = ("avatarfull", "avatarmedium", "avataricon")
+    found = {}
+    for el in list(root):
+        name = el.tag.split("}")[-1].lower()
+        if name in prefer:
+            text = (el.text or "").strip()
+            if valid_avatar_url(text):
+                found[name] = text
+    for name in prefer:
+        if name in found:
+            return found[name]
+    return ""
+
+
+def fetch_avatar_xml(sid):
+    """Fetch one public profile. URL, '' (no picture), or None (error — retry next run)."""
+    url = f"https://steamcommunity.com/profiles/{sid}/?xml=1"
+    req = urllib.request.Request(url, headers={"User-Agent": STEAM_UA, "Accept": "application/xml,text/xml;q=0.9,*/*;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if getattr(r, "status", 200) == 429:
+                return "rate_limited"
+            body = r.read(100_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            return "rate_limited"
+        print(f"::warning::Steam profile XML for {sid} returned HTTP {e.code}.")
+        return None
+    except Exception as e:
+        print(f"::warning::Steam profile XML for {sid} failed: {type(e).__name__}.")
+        return None
+    return avatar_from_xml(body)
+
+
+def refresh_via_api(need, cache, now):
     key = os.environ.get("STEAM_API_KEY", "").strip()
-    if not key:
-        return cache
-    now = int(time.time())
-    need = [i for i in ids if i not in cache or now - cache[i].get("t", 0) > AVATAR_REFRESH_SECONDS]
+    if not key or not need:
+        return
     for i in range(0, len(need), 100):
         chunk = need[i:i + 100]
         url = ("https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?"
                + urllib.parse.urlencode({"key": key, "steamids": ",".join(chunk)}))
+        req = urllib.request.Request(url, headers={"User-Agent": STEAM_UA})
         try:
-            with urllib.request.urlopen(url, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 resp = json.load(r)
-            for pl in resp.get("response", {}).get("players", []):
-                cache[pl["steamid"]] = {"u": pl.get("avatarmedium") or pl.get("avatar"), "t": now}
         except Exception:
-            print("::warning::Steam avatar lookup failed (continuing with cached/default avatars).")
+            print("::warning::Steam GetPlayerSummaries failed; falling back to public profile XML.")
+            return
+        for pl in resp.get("response", {}).get("players", []):
+            sid = str(pl.get("steamid") or "")
+            pic = pl.get("avatarmedium") or pl.get("avatarfull") or pl.get("avatar")
+            if sid and valid_avatar_url(pic or ""):
+                cache[sid] = {"u": pic, "t": now}
+            elif sid:
+                cache[sid] = {"t": now}
+
+
+def refresh_avatars(path, ids):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            cache = json.load(f)
+        if not isinstance(cache, dict):
+            cache = {}
+    except Exception:
+        cache = {}
+    now = int(time.time())
+
+    def stale(sid):
+        row = cache.get(sid)
+        if not isinstance(row, dict):
+            return True
+        try:
+            return now - int(row.get("t") or 0) > AVATAR_REFRESH_SECONDS
+        except (TypeError, ValueError):
+            return True
+
+    need = [i for i in ids if stale(i)]
+    refresh_via_api(need, cache, now)
+    still = [i for i in need if stale(i)]
+    looked = 0
+    for n, sid in enumerate(still):
+        result = fetch_avatar_xml(sid)
+        if result == "rate_limited":
+            print("::warning::Steam rate-limited the profile XML; remaining avatars will retry next run.")
             break
+        if result is None:
+            pass  # leave cache alone so the next run retries
+        elif result:
+            cache[sid] = {"u": result, "t": now}
+        else:
+            cache[sid] = {"t": now}
+        looked += 1
+        if n + 1 < len(still):
+            time.sleep(STEAM_XML_DELAY)
+    pictures = sum(1 for i in ids if isinstance(cache.get(i), dict) and cache[i].get("u"))
+    fallbacks = sum(1 for i in ids if i not in cache or not (cache.get(i) or {}).get("u"))
+    print(f"Avatars: {pictures} pictures, {fallbacks} letter fallbacks ({looked} looked up this run).")
     return cache
 
 
