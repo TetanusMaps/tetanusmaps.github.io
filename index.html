@@ -13,83 +13,239 @@
   :root{
     --bg:#0d0b0a; --panel:#171311; --panel2:#1f1916; --line:#3a2a22;
     --rust:#e2621b; --rust2:#ff8a3d; --cream:#efe3cf; --muted:#b3a497;
+    --maxw:1920px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--cream);
-    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55;
     background-image:radial-gradient(ellipse at top, #2a1a12 0%, #0d0b0a 60%);
   }
   a{color:var(--rust2)}
-  .wrap{max-width:1040px; margin:0 auto; padding:0 18px}
-  .top-screen{min-height:100dvh; display:flex; flex-direction:column}
-  header.hero{position:relative; text-align:center; padding:0 0 16px}
-  header.hero img.banner{width:100%; max-height:300px; object-fit:cover; object-position:center 30%; display:block; border-bottom:3px solid var(--rust)}
-  .tag{display:inline-block; margin-top:14px; padding:4px 12px; border:1px solid var(--rust); color:var(--rust2);
-       letter-spacing:.18em; font-size:12px; text-transform:uppercase; border-radius:999px}
-  h1{font-size:clamp(26px,5.4vw,48px); margin:10px 0 4px; letter-spacing:.04em; text-transform:uppercase;
-     text-shadow:0 0 24px rgba(226,98,27,.45)}
-  .sub{color:var(--muted); font-size:clamp(15px,2.2vw,18px); margin:0}
-  section{padding:18px 0}
-  h2{font-size:clamp(18px,3vw,26px); text-transform:uppercase; letter-spacing:.08em; margin:0 0 10px;
-     border-left:5px solid var(--rust); padding-left:12px}
+  .wrap{width:min(var(--maxw), 100% - 36px); margin:0 auto}
+  @media (min-width:900px){ .wrap{width:min(var(--maxw), 100% - 72px)} }
+  section{padding:0}
+  h2{font-size:clamp(20px,2.2vw,46px); text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px;
+     border-left:5px solid var(--rust); padding-left:12px; line-height:1.15}
   .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
-        border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  /* countdown (used in the hero wipe chip) */
-  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px}
-  .count div{background:#0f0c0b; border:1px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center}
-  .count b{display:block; font-size:clamp(28px,6vw,48px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
-  .count span{display:block; margin-top:6px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
-  .when{margin:10px 0 0; color:var(--cream); text-align:center}
-  .when small{color:var(--muted)}
-  /* connect */
-  .connect{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
-  code.cmd{flex:1 1 320px; background:#0b0908; border:1px dashed var(--rust); border-radius:10px; padding:12px 14px;
-           font-size:clamp(15px,2.4vw,20px); color:#fff; overflow-x:auto; white-space:nowrap}
-  button, .btn{cursor:pointer; border:0; border-radius:10px; padding:12px 18px; font-size:15px; font-weight:700;
-        text-transform:uppercase; letter-spacing:.08em; text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
+        border-radius:16px; padding:clamp(16px,1.6vw,26px); box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  button, .btn{cursor:pointer; border:0; border-radius:10px; padding:13px 20px; font-size:15px; font-weight:700;
+        text-transform:uppercase; letter-spacing:.08em; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;
+        font-family:inherit}
   .primary{background:linear-gradient(180deg,var(--rust2),var(--rust)); color:#1a0d06}
   .primary:hover{filter:brightness(1.08)}
-  .ghost{background:transparent; color:var(--cream); border:1px solid var(--line)}
-  .hint{color:var(--muted); font-size:13px; margin:8px 0 0}
-  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
-  /* pitch */
-  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
-  .feat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px}
-  .feat h3{margin:0 0 4px; color:var(--rust2); font-size:14px; text-transform:uppercase; letter-spacing:.05em}
-  .feat p{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
-  /* map — full image at its natural aspect ratio, no crop */
-  .map{display:grid; grid-template-columns:1fr; gap:14px}
-  .map-link{display:block; width:min(100%, 720px); margin:0 auto; line-height:0}
-  .map img{width:100%; height:auto; object-fit:contain; border-radius:12px; border:1px solid var(--line); display:block}
-  .map-link:hover img{filter:brightness(1.05)}
-  .map .map-caption{width:min(100%, 720px); margin:0 auto}
-  .map p{margin:0 0 8px}
-  .map p:last-child{margin:0}
-  #map{padding-bottom:24px}
-  @media (min-width:1200px){
-    #map{padding-bottom:180px}
+  .ghost{background:rgba(255,255,255,.02); color:var(--cream); border:1px solid var(--line)}
+  .ghost:hover{border-color:var(--rust); color:#fff}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .hint{color:var(--muted); font-size:14px; margin:10px 0 0}
+
+  /* ---------- HERO (two columns on desktop) ---------- */
+  .hero{position:relative; isolation:isolate; overflow:hidden; border-bottom:3px solid var(--rust)}
+  .hero::before{ /* dim brand banner as backdrop */
+    content:""; position:absolute; inset:0; z-index:-2;
+    background:url("assets/header.jpg") center 30%/cover no-repeat; opacity:.09; filter:saturate(.9);
   }
-  @media (min-width:900px){
-    .grid{grid-template-columns:repeat(2,1fr)}
+  .hero::after{ /* colour wash + fade into page */
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 70% at 78% 55%, rgba(226,98,27,.32), transparent 70%),
+      linear-gradient(90deg, rgba(13,11,10,.9) 0%, rgba(13,11,10,.55) 55%, rgba(13,11,10,.3) 100%),
+      linear-gradient(180deg, rgba(13,11,10,0) 60%, var(--bg) 100%);
   }
-  /* rustyloot + discord share a row on desktop */
-  @media (min-width:900px){
-    .end-row{display:grid; grid-template-columns:1.45fr .85fr; gap:20px; align-items:stretch; padding:18px 0}
-    .end-row > section{padding:0; display:flex; flex-direction:column}
-    .end-row > section > .card{flex:1}
+  .hero-grid{
+    display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(16px,3vw,64px); align-items:center;
+    min-height:calc(100dvh - 52px); padding:clamp(24px,4vh,56px) 0;
   }
+  .hero-copy{display:flex; flex-direction:column; align-items:flex-start}
+  .tag{display:inline-block; padding:5px 14px; border:1px solid var(--rust); color:var(--rust2);
+       letter-spacing:.18em; font-size:clamp(11px,.9vw,14px); text-transform:uppercase; border-radius:999px; background:rgba(13,11,10,.5)}
+  h1{margin:clamp(12px,2vh,22px) 0 0; text-transform:uppercase; line-height:.92; font-weight:900; letter-spacing:.02em;
+     font-size:clamp(46px,6.6vw,168px); text-shadow:0 0 40px rgba(226,98,27,.45)}
+  h1 .h1-2{display:block; color:var(--rust2); font-size:.56em; letter-spacing:.06em; margin-top:.12em}
+  .sub{color:var(--cream); opacity:.85; font-size:clamp(16px,1.5vw,34px); margin:clamp(12px,2vh,22px) 0 0; max-width:34em}
+  .connect-box{width:100%; max-width:clamp(420px,40vw,980px); margin-top:clamp(16px,2.6vh,28px);
+       background:rgba(13,11,10,.72); border:1px solid var(--line); border-radius:16px; padding:clamp(14px,1.3vw,22px);
+       backdrop-filter:blur(6px); box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .connect-box .kicker{display:block; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--rust2); font-weight:700; margin:0 0 8px}
+  .connect{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
+  code.cmd{flex:1 1 260px; background:#0b0908; border:1px dashed var(--rust); border-radius:10px; padding:12px 14px;
+           font-size:clamp(14px,1.25vw,34px); color:#fff; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,Consolas,monospace}
+  .hero-copy .actions{margin-top:clamp(14px,2.2vh,24px)}
+  .hero-copy .btn{font-size:clamp(14px,.85vw,19px); padding:clamp(12px,1vw,20px) clamp(16px,1.2vw,28px)}
+
+  /* brand art: large logo on a vignette of the site banner */
+  .hero-stage{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    align-self:stretch; min-height:280px;
+  }
+  .brand-plate{
+    position:absolute; inset:4% 0; border-radius:24px; pointer-events:none;
+    background:url("assets/header.jpg") center/cover no-repeat;
+    opacity:.5; filter:saturate(1.08) brightness(.6);
+    -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 22%, transparent 74%);
+    mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 22%, transparent 74%);
+  }
+  .brand-glow{
+    position:absolute; left:50%; top:50%; width:84%; aspect-ratio:1; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(226,98,27,.34) 0%, transparent 68%);
+    pointer-events:none;
+  }
+  .brand-logo{
+    position:relative; z-index:2;
+    width:min(92%, 680px); height:auto;
+    filter:drop-shadow(0 20px 36px rgba(0,0,0,.75)) drop-shadow(0 0 28px rgba(226,98,27,.4));
+  }
+
+  /* corner RustyLoot promo (mascot + crate) */
+  .sponsor-float{
+    position:fixed; right:18px; bottom:16px; z-index:40;
+    width:min(340px, calc(100vw - 36px));
+    display:flex; flex-direction:column; align-items:center;
+    pointer-events:none;
+    filter:drop-shadow(0 16px 28px rgba(0,0,0,.65));
+  }
+  .sponsor-float.dismissed{display:none}
+  .sponsor-art{
+    position:relative; height:clamp(220px, 14vw, 260px); width:100%;
+    display:flex; align-items:flex-end; justify-content:center;
+    pointer-events:none; margin-bottom:-8px;
+  }
+  .sponsor-float .mascot{
+    position:relative; z-index:2; height:100%; width:auto; max-width:100%;
+    object-fit:contain; object-position:center bottom; display:block;
+    transform-origin:50% 100%;
+    animation:mascot-float 5.5s ease-in-out infinite, mascot-glow 3.2s ease-in-out infinite;
+  }
+  .sponsor-float .stage-ring{
+    position:absolute; left:50%; bottom:2%; width:min(88%, 280px); aspect-ratio:1;
+    transform:translateX(-50%); border-radius:50%; z-index:1; pointer-events:none;
+    background:radial-gradient(circle, rgba(226,98,27,.4) 0%, rgba(226,98,27,.12) 45%, transparent 68%);
+    animation:ring-pulse 3.2s ease-in-out infinite;
+  }
+  .embers{position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden}
+  .embers i{position:absolute; bottom:8%; width:5px; height:5px; border-radius:50%; background:var(--rust2); opacity:0;
+            box-shadow:0 0 10px 2px rgba(255,138,61,.8); animation:ember 5.5s linear infinite}
+  .embers i:nth-child(1){left:18%; animation-delay:0s}
+  .embers i:nth-child(2){left:30%; animation-delay:1.4s; width:4px; height:4px}
+  .embers i:nth-child(3){left:44%; animation-delay:2.8s}
+  .embers i:nth-child(4){left:58%; animation-delay:.7s; width:4px; height:4px}
+  .embers i:nth-child(5){left:70%; animation-delay:3.6s}
+  .embers i:nth-child(6){left:82%; animation-delay:2.1s; width:5px; height:5px}
+  .embers i:nth-child(7){left:38%; animation-delay:4.4s; width:3px; height:3px}
+  .embers i:nth-child(8){left:64%; animation-delay:5.1s; width:3px; height:3px}
+  @keyframes mascot-float{
+    0%,100%{transform:translateY(0) rotate(-.6deg)}
+    50%{transform:translateY(-10px) rotate(.8deg)}
+  }
+  @keyframes mascot-glow{
+    0%,100%{filter:drop-shadow(0 0 14px rgba(226,98,27,.35)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+    50%{filter:drop-shadow(0 0 28px rgba(255,138,61,.7)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+  }
+  @keyframes ring-pulse{0%,100%{opacity:.75; transform:translateX(-50%) scale(1)} 50%{opacity:1; transform:translateX(-50%) scale(1.06)}}
+  @keyframes ember{
+    0%{transform:translateY(0) translateX(0); opacity:0}
+    12%{opacity:.95}
+    100%{transform:translateY(-200px) translateX(16px); opacity:0}
+  }
+  .sponsor-box{position:relative; width:100%; pointer-events:none}
+  .sponsor-close{
+    pointer-events:auto; position:absolute; top:8px; right:8px; z-index:5;
+    width:26px; height:26px; border-radius:50%; padding:0;
+    background:rgba(8,6,5,.88); border:1px solid var(--line); color:var(--cream);
+    font-size:18px; line-height:1; font-weight:700;
+  }
+  .sponsor-close:hover{border-color:var(--rust2); color:#fff}
+  a.sponsor-card{
+    pointer-events:auto; display:flex; align-items:center; gap:10px;
+    background:#000; border:1px solid rgba(255,255,255,.14); border-bottom:0;
+    padding:10px 36px 10px 12px; text-decoration:none; color:inherit;
+    border-radius:12px 12px 0 0;
+  }
+  a.sponsor-card:hover .sponsor-reward{filter:brightness(1.08)}
+  .sponsor-copy{min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:3px}
+  .sponsor-reward{font-size:clamp(16px,1.5vw,22px); line-height:1.05; font-weight:900;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--rust2)}
+  .sponsor-sub{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cream)}
+  .sponsor-go{margin-top:4px; font-size:11px; padding:7px 12px}
+  .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
+    background:#000; border:1px solid rgba(255,255,255,.14); border-top:0; padding:5px 12px 7px;
+    border-radius:0 0 12px 12px}
+  .sponsor-legal a{color:var(--muted)}
+  @media (min-width:900px){ footer{padding-bottom:300px} }
+
+
+  /* ---------- INFO CARDS ---------- */
+  .info{padding:clamp(22px,3vw,44px) 0 clamp(10px,2vw,24px)}
+  .info-grid{display:grid; gap:clamp(10px,1.2vw,18px); grid-template-columns:repeat(6,minmax(0,1fr))}
+  .info-grid > *{min-width:0}
+  .ic{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:16px; padding:clamp(14px,1.3vw,22px);
+      display:flex; flex-direction:column; gap:6px; text-decoration:none; color:inherit}
+  a.ic:hover{border-color:var(--rust)}
+  .ic .ic-k{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--rust2); font-weight:700}
+  .ic .ic-t{font-size:clamp(18px,1.55vw,34px); font-weight:800; line-height:1.15; text-transform:uppercase; letter-spacing:.03em}
+  .ic p{margin:0; color:var(--muted); font-size:clamp(13px,.95vw,21px); line-height:1.45}
+  .ic.wipe{grid-column:span 2}
+  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:4px 0 2px}
+  .count div{background:#0b0908; border:1px solid var(--line); border-radius:10px; padding:10px 4px; text-align:center}
+  .count b{display:block; font-size:clamp(24px,2.6vw,64px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
+  .count span{display:block; margin-top:6px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+  .ic .when{color:var(--cream); font-size:clamp(13px,.95vw,21px)}
+  .ic .when small{display:block; color:var(--muted); font-size:.9em}
+  @media (max-width:1199px){
+    .info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .ic.wipe{grid-column:span 4}
+  }
+  @media (max-width:760px){
+    .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ic.wipe{grid-column:span 2}
+  }
+
+  /* ---------- MAP ---------- */
+  #map{padding:clamp(24px,3vw,56px) 0 clamp(16px,2vw,32px)}
+  .map-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(18px,3vw,56px); align-items:center}
+  .map-link{position:relative; display:block; width:min(100%,1100px); margin:0 auto; line-height:0; border-radius:16px; overflow:hidden;
+            border:1px solid var(--line); box-shadow:0 18px 44px rgba(0,0,0,.55); cursor:zoom-in}
+  .map-link img{width:100%; height:auto; display:block; transition:transform .35s ease, filter .35s ease}
+  .map-link:hover img{transform:scale(1.025); filter:brightness(1.07)}
+  .map-hint{position:absolute; right:12px; bottom:12px; line-height:1.2; background:rgba(8,6,5,.82); border:1px solid rgba(226,98,27,.55); color:var(--cream);
+            padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase}
+  .map-copy p{margin:0 0 12px; font-size:clamp(15px,1.2vw,27px)}
+  .map-copy .muted{color:var(--muted)}
+  .facts{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0; padding:0; list-style:none}
+  .facts li{border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--cream)}
+  dialog.map-modal{padding:0; border:0; background:transparent; max-width:96vw; max-height:96dvh; overflow:visible}
+  dialog.map-modal::backdrop{background:rgba(5,3,2,.88)}
+  .map-modal img{display:block; max-width:96vw; max-height:92dvh; width:auto; height:auto; border-radius:12px; border:1px solid var(--line)}
+  .map-modal .mm-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px}
+  .map-modal .mm-bar a{font-size:13px}
+  .map-modal button{padding:8px 14px}
+  @media (max-width:899px){ .map-grid{grid-template-columns:1fr} }
+
+  /* ---------- WHY ---------- */
+  #why{padding:clamp(16px,2vw,32px) 0}
+  .grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.1vw,16px)}
+  .feat{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:clamp(14px,1.3vw,22px)}
+  .feat h3{margin:0 0 6px; color:var(--rust2); font-size:clamp(14px,1.1vw,24px); text-transform:uppercase; letter-spacing:.05em}
+  .feat p{margin:0; color:var(--muted); font-size:clamp(13px,1vw,21px); line-height:1.5}
+  @media (max-width:1100px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:480px){ .grid{grid-template-columns:1fr} }
+
   /* rules */
-  ol.rules{margin:8px 0; padding-left:22px}
-  ol.rules li{margin:4px 0}
-  .rules-details summary{
-    cursor:pointer; font-weight:700; color:var(--rust2);
-    padding:6px 0; user-select:none;
-  }
+  #rules{padding:clamp(16px,2vw,32px) 0}
+  ol.rules{margin:8px 0; padding-left:22px; columns:1}
+  @media (min-width:1000px){ ol.rules{columns:2; column-gap:48px} }
+  ol.rules li{margin:4px 0; break-inside:avoid}
+  .rules-details summary{cursor:pointer; font-weight:700; color:var(--rust2); padding:6px 0; user-select:none}
   .rules-details summary::-webkit-details-marker{color:var(--rust2)}
   .rules-details[open] summary{margin-bottom:4px}
-  footer{border-top:1px solid var(--line); padding:20px 0 160px; color:var(--muted); text-align:center; font-size:14px}
+
+  /* rustyloot + discord share a row on desktop */
+  .end-row{display:grid; grid-template-columns:1fr; gap:20px; padding:clamp(16px,2vw,32px) 0 clamp(24px,3vw,48px)}
+  .end-row > section{display:flex; flex-direction:column}
+  .end-row > section > .card{flex:1}
+  @media (min-width:900px){ .end-row{grid-template-columns:1.6fr .8fr} }
+  footer{border-top:1px solid var(--line); padding:24px 0 32px; color:var(--muted); text-align:center; font-size:14px}
 
   /* Latest Rust Update — Facepunch-style hero, TETANUS colors, our own screenshot */
   .rust-update{
@@ -110,7 +266,7 @@
   }
   .ru-inner{
     position:relative; z-index:1;
-    max-width:1040px; width:100%; margin:0 auto;
+    max-width:var(--maxw); width:min(var(--maxw), 100% - 72px); margin:0 auto;
     padding:18px 18px 16px;
     display:flex; flex-direction:column;
   }
@@ -206,118 +362,169 @@
     .crate-anim,.crate-shine{animation:none}
   }
 
-  .hero-art{position:relative}
-  .wipe-float{
-    position:absolute; top:14px; left:14px; z-index:5;
-    width:min(280px, calc(100% - 28px));
-    background:rgba(8,6,5,.82); border:1px solid rgba(226,98,27,.45);
-    border-radius:12px; padding:10px 12px 12px;
-    backdrop-filter:blur(8px); box-shadow:0 12px 28px rgba(0,0,0,.5);
-    text-align:left;
-  }
-  .wipe-float .wf-kicker{display:block; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
-    color:var(--rust2); font-weight:700; margin:0 0 8px}
-  .wipe-float .count{grid-template-columns:repeat(4,1fr); gap:6px; margin:0}
-  .wipe-float .count div{padding:8px 2px; border-radius:8px; background:#0b0908}
-  .wipe-float .count b{font-size:clamp(20px,4vw,28px); color:var(--rust2)}
-  .wipe-float .count span{margin-top:4px; font-size:9px; letter-spacing:.14em}
-  .wipe-float .wf-when{margin:8px 0 0; font-size:11px; line-height:1.35; color:var(--cream)}
-  .wipe-float .wf-when small{display:block; color:var(--muted); font-size:10px}
 
-  .sponsor-float{
-    position:fixed; left:16px; bottom:16px; z-index:40;
-    width:min(360px, calc(100vw - 32px));
-    display:flex; flex-direction:column; align-items:stretch;
-    pointer-events:none;
-    filter:drop-shadow(0 16px 28px rgba(0,0,0,.6));
+  .rl-banner{grid-template-columns:1fr auto}
+  .rl-crate{width:min(220px,32vw)}
+  section.rust-update{margin-top:clamp(16px,2vw,32px)}
+
+  @media (max-width:899px){
+    .hero-grid{grid-template-columns:1fr; min-height:0; padding:8px 0 16px}
+    .hero-stage{order:-1; min-height:0; height:auto; padding:2px 0 0}
+    .brand-logo{width:min(48%, 150px)}
+    .hero::after{background:radial-gradient(ellipse 80% 40% at 50% 14%, rgba(226,98,27,.34), transparent 70%), linear-gradient(180deg, rgba(13,11,10,.35), rgba(13,11,10,.9) 70%, var(--bg))}
+    h1{font-size:clamp(40px,12vw,64px); margin:8px 0 0}
+    .sub{margin:8px 0 0}
+    .connect-box{margin-top:12px; padding:12px}
+    .hero-copy .actions{margin-top:12px}
+    .sponsor-float{margin-top:4px}
+    .actions .btn{flex:1 1 140px}
+    .ru-inner{width:calc(100% - 36px)}
+    /* in-flow dismissible bar after the hero; mascot hidden so it never blocks content */
+    .sponsor-float{
+      position:relative; right:auto; bottom:auto; left:auto;
+      width:auto; margin:-8px 18px 18px; align-items:stretch;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
+    }
+    .sponsor-art, .sponsor-float .stage-ring, .sponsor-float .embers{display:none}
+    .sponsor-close{top:8px; right:8px}
+    a.sponsor-card{border-radius:12px; padding:10px 40px 10px 12px; border-bottom:1px solid rgba(255,255,255,.14)}
+    .sponsor-legal{display:none}
+    .sponsor-go{display:none}
+    .sponsor-reward{font-size:16px}
+    .sponsor-crate{width:56px}
+    .hero-grid{padding-bottom:24px}
   }
-  .sponsor-float a, .sponsor-float button{pointer-events:auto}
-  .sponsor-art{display:none}
-  @media (min-width:1200px){
-    .sponsor-art{height:110px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
-      pointer-events:none; margin-bottom:-1px}
-    .sponsor-float.no-mascot .sponsor-art{display:none}
-  }
-  .sponsor-art img{height:100%; width:auto; max-width:100%; object-fit:contain; object-position:center bottom; display:block}
-  a.sponsor-card{
-    pointer-events:auto;
-    display:flex; align-items:center; gap:10px;
-    background:#000; border:1px solid rgba(255,255,255,.14); border-bottom:0;
-    padding:10px 12px; text-decoration:none; color:inherit;
-  }
-  a.sponsor-card:hover .sponsor-reward{filter:brightness(1.08)}
-  .sponsor-copy{min-width:0; display:flex; flex-direction:column; gap:2px}
-  .sponsor-reward{font-size:clamp(18px,2.3vw,22px); line-height:1.05; font-weight:900;
-    letter-spacing:.04em; text-transform:uppercase; color:var(--rust2)}
-  .sponsor-sub{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cream)}
-  .sponsor-extra{font-size:11px; color:var(--muted)}
-  .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
-    background:#000; border:1px solid rgba(255,255,255,.14); border-top:0; padding:5px 12px 7px}
-  .sponsor-legal a{color:var(--muted)}
-  @media (min-width:1200px){ footer{padding-bottom:180px} }
   @media (max-width:720px){
-    header.hero img.banner{max-height:180px}
-    .sponsor-art{display:none}
-    .sponsor-float{left:10px; bottom:10px; width:min(340px, calc(100vw - 20px))}
-    .sponsor-reward{font-size:18px}
-    .wipe-float{top:8px; left:8px; width:min(220px, calc(100% - 16px)); padding:8px}
-    .wipe-float .count b{font-size:18px}
-    footer{padding-bottom:140px}
     .rl-banner{display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:10px}
     .rl-crate{width:min(140px,46vw); margin:0 0 2px}
-    #rustyloot{padding-bottom:16px}
-    .count{gap:8px}
   }
-  @media (max-width:899px){
-    .grid{grid-template-columns:repeat(2,1fr)}
+  @media (prefers-reduced-motion:reduce){
+    .mascot,.stage-ring,.embers i,.crate-anim,.crate-shine{animation:none !important}
+    .embers{display:none}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
 
-<div class="top-screen">
 <header class="hero">
-  <div class="hero-art">
-    <img class="banner" src="assets/header.jpg" alt="TETANUS No BP Wipe - Vanilla, Monthly, NA">
-    <aside class="wipe-float" id="countdown" aria-label="Next map wipe countdown">
-      <span class="wf-kicker">Next map wipe</span>
-      <div class="count" aria-live="polite">
-        <div><b id="fd">--</b><span>Days</span></div>
-        <div><b id="fh">--</b><span>Hrs</span></div>
-        <div><b id="fm">--</b><span>Min</span></div>
-        <div><b id="fs">--</b><span>Sec</span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="tag">North America &bull; Community &bull; Vanilla 1x</span>
+      <h1>TETANUS <span class="h1-2">No BP Wipe</span></h1>
+      <p class="sub">Monthly map-only wipes on a custom Africa 6000 map. Your blueprints never wipe.</p>
+
+      <div class="connect-box" id="connect">
+        <span class="kicker">Connect</span>
+        <div class="connect">
+          <code class="cmd" id="cmd">client.connect 157.85.91.137:28015</code>
+          <button class="primary" id="copy" type="button">Copy</button>
+        </div>
+        <p class="hint">Press <b>F1</b> in Rust and paste the command. Or search <b>TETANUS</b> in the Community tab of the server browser.</p>
       </div>
-      <p class="wf-when">Thu, Jan 7, 2027 · 11:00 AM Pacific
-        <small>2:00 PM Eastern. Map only. Blueprints stay. First Thursday of every month.</small></p>
-    </aside>
-  </div>
-  <div class="wrap">
-    <span class="tag">North America &bull; Community &bull; Vanilla 1x</span>
-    <h1>TETANUS No BP Wipe</h1>
-    <p class="sub">Monthly map-only wipes on a custom Africa 6000 map. Your blueprints never wipe.</p>
-    <div class="actions" style="justify-content:center">
-      <a class="btn primary" href="steam://connect/157.85.91.137:28015">Join Server</a>
-      <a class="btn ghost" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Join Discord</a>
-      <a class="btn ghost" href="leaderboard/">Leaderboard</a>
-      <a class="btn ghost" href="#rustyloot" title="Free $2 + 3 cases with code TETANUS on RustyLoot">Free $2 + 3 Cases</a>
+
+      <div class="actions">
+        <a class="btn primary" href="steam://connect/157.85.91.137:28015">Join Server</a>
+        <a class="btn ghost" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Join Discord</a>
+        <a class="btn ghost" href="leaderboard/">Leaderboard</a>
+        <a class="btn ghost" href="#rustyloot" title="Free $2 + 3 Cases with code TETANUS on RustyLoot">Free $2 + 3 Cases</a>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="brand-plate" aria-hidden="true"></div>
+      <div class="brand-glow" aria-hidden="true"></div>
+      <img class="brand-logo" src="assets/logo-clear.png" width="256" height="256" alt="TETANUS logo" fetchpriority="high">
     </div>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section id="connect">
-    <h2>Connect</h2>
-    <div class="card">
-      <div class="connect">
-        <code class="cmd" id="cmd">client.connect 157.85.91.137:28015</code>
-        <button class="primary" id="copy" type="button">Copy</button>
+<aside class="sponsor-float" id="sponsor-float" aria-label="RustyLoot offer: free $2 and 3 cases with code TETANUS">
+  <div class="sponsor-art" aria-hidden="true">
+    <div class="stage-ring"></div>
+    <img class="mascot" src="assets/sponsor-mascot.png" width="853" height="1130" alt="">
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="sponsor-box">
+    <button type="button" class="sponsor-close" id="sponsor-close" aria-label="Dismiss this offer">&times;</button>
+    <a class="sponsor-card" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">
+      <div class="crate-wrap crate-anim sponsor-crate" aria-hidden="true">
+        <img src="assets/tetanus-loot-crate.png" alt="">
+        <span class="crate-shine"></span>
       </div>
-      <p class="hint">Press <b>F1</b> in Rust and paste the command. Or search <b>TETANUS</b> in the Community tab of the server browser.</p>
+      <div class="sponsor-copy">
+        <span class="sponsor-reward">FREE $2 + 3 CASES</span>
+        <span class="sponsor-sub">Use code TETANUS</span>
+        <span class="btn primary sponsor-go">Open RustyLoot</span>
+      </div>
+    </a>
+    <p class="sponsor-legal">18+ only. Gamble responsibly. <a href="#rustyloot">Details</a>.</p>
+  </div>
+</aside>
+
+<main>
+
+  <section class="info" aria-label="Server at a glance">
+    <div class="wrap info-grid">
+      <div class="ic wipe" id="countdown" aria-label="Next map wipe countdown">
+        <span class="ic-k">Next map wipe</span>
+        <div class="count" aria-live="polite">
+          <div><b id="fd">--</b><span>Days</span></div>
+          <div><b id="fh">--</b><span>Hrs</span></div>
+          <div><b id="fm">--</b><span>Min</span></div>
+          <div><b id="fs">--</b><span>Sec</span></div>
+        </div>
+        <p class="when">Thu, Jan 7, 2027 &middot; 11:00 AM Pacific
+          <small>2:00 PM Eastern. First Thursday of every month.</small></p>
+      </div>
+      <div class="ic">
+        <span class="ic-k">Wipes</span>
+        <span class="ic-t">Map only</span>
+        <p>Blueprints never wipe. Learn one once and keep it forever.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-k">Rates</span>
+        <span class="ic-t">Vanilla 1x</span>
+        <p>No kits, no boosted rates, no pay to win.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-k">Region</span>
+        <span class="ic-t">North America</span>
+        <p>US monthly community server.</p>
+      </div>
+      <a class="ic" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">
+        <span class="ic-k">Community</span>
+        <span class="ic-t">Discord</span>
+        <p>Wipe news, find a group, support. discord.gg/JgmybAbWrg</p>
+      </a>
     </div>
   </section>
-</div>
 
+  <section id="map">
+    <div class="wrap map-grid">
+      <a class="map-link" id="map-open" href="assets/africa-map-web.jpg" target="_blank" rel="noopener" title="Open the full-size map">
+        <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map" width="1400" height="1400">
+        <span class="map-hint">Click to enlarge</span>
+      </a>
+      <div class="map-copy">
+        <h2>Africa 6000 Map</h2>
+        <p>The current wipe runs on our custom <b>Africa 6000</b> map: the shape of Africa, surrounded by ocean, with desert in the north, green savanna and jungle through the middle and south, and a snowy peak.</p>
+        <p class="muted">Wiped Thursday, December 3, 2026. Next map wipe Thursday, January 7, 2027.</p>
+        <ul class="facts"><li>Africa shaped</li><li>Size 6000</li><li>Custom map</li><li>Blueprints kept</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="assets/africa-map-web.jpg" target="_blank" rel="noopener" id="map-open2">Open full size map</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="map-modal" id="map-modal" aria-label="Africa 6000 map, full size">
+    <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map, full size">
+    <div class="mm-bar">
+      <a href="assets/africa-map-web.jpg" target="_blank" rel="noopener">Open image in a new tab</a>
+      <button class="primary" type="button" id="map-close">Close</button>
+    </div>
+  </dialog>
 
   <section id="rust-update" class="rust-update" hidden aria-label="Latest official Rust update">
     <div class="ru-inner">
@@ -341,62 +548,52 @@
   </section>
 
   <section id="why">
-    <h2>Why TETANUS</h2>
-    <div class="grid">
-      <div class="feat"><h3>Blueprints Never Wipe</h3><p>Learn a blueprint once and keep it forever. Only the map resets.</p></div>
-      <div class="feat"><h3>Monthly Map Wipes</h3><p>A fresh map every month on Facepunch force wipe. Time to build, raid and settle in.</p></div>
-      <div class="feat"><h3>Africa 6000 Custom Map</h3><p>Play on a custom map shaped like Africa, size 6000, with room to roam.</p></div>
-      <div class="feat"><h3>100% Vanilla</h3><p>Vanilla 1x gather and loot. No kits, no boosted rates, no pay to win.</p></div>
-      <div class="feat"><h3>Team Limit 15</h3><p>Max 15 players per team.</p></div>
-      <div class="feat"><h3>Active Admins</h3><p>Cheaters get banned. Report players through a ticket in our Discord.</p></div>
-      <div class="feat"><h3>Noob Friendly</h3><p>Newer players are welcome. Ask questions and find teammates in Discord.</p></div>
-      <div class="feat"><h3>201 Slots</h3><p>Plenty of room for everyone on wipe day and beyond.</p></div>
-    </div>
-  </section>
-
-  <section id="map">
-    <h2>Africa 6000 Map</h2>
-    <div class="card map">
-      <a class="map-link" href="assets/africa-map-web.jpg" target="_blank" rel="noopener" title="Open the full-size map">
-        <img src="assets/africa-map-web.jpg" alt="TETANUS custom Africa 6000 map" width="1400" height="1400">
-      </a>
-      <div class="map-caption">
-        <p>The current wipe runs on our custom <b>Africa 6000</b> map: the shape of Africa, surrounded by ocean, with desert in the north, green savanna and jungle through the middle and south, and a snowy peak.</p>
-        <p style="color:var(--muted)">Wiped Thursday, December 3, 2026. Next map wipe Thursday, January 7, 2027.</p>
+    <div class="wrap">
+      <h2>Why TETANUS</h2>
+      <div class="grid">
+        <div class="feat"><h3>Blueprints Never Wipe</h3><p>Learn a blueprint once and keep it forever. Only the map resets.</p></div>
+        <div class="feat"><h3>Monthly Map Wipes</h3><p>A fresh map every month on Facepunch force wipe. Time to build, raid and settle in.</p></div>
+        <div class="feat"><h3>Africa 6000 Custom Map</h3><p>Play on a custom map shaped like Africa, size 6000, with room to roam.</p></div>
+        <div class="feat"><h3>100% Vanilla</h3><p>Vanilla 1x gather and loot. No kits, no boosted rates, no pay to win.</p></div>
+        <div class="feat"><h3>Team Limit 15</h3><p>Max 15 players per team.</p></div>
+        <div class="feat"><h3>Active Admins</h3><p>Cheaters get banned. Report players through a ticket in our Discord.</p></div>
+        <div class="feat"><h3>Noob Friendly</h3><p>Newer players are welcome. Ask questions and find teammates in Discord.</p></div>
+        <div class="feat"><h3>201 Slots</h3><p>Plenty of room for everyone on wipe day and beyond.</p></div>
       </div>
     </div>
   </section>
 
   <section id="rules">
-    <h2>Server Rules</h2>
-    <div class="card">
-      <p style="margin:0 0 6px">Vanilla Rust. Map wipes only, so your blueprints always stay.</p>
-      <details class="rules-details">
-        <summary>All 14 rules — no cheating, no toxicity, team limit 15</summary>
-        <ol class="rules">
-          <li>No cheating, scripts, macros, or ESP. Permanent ban.</li>
-          <li>If anyone on your team cheats, the whole team can be banned.</li>
-          <li>No ban evasion with alt accounts.</li>
-          <li>No bug abuse: no rock or terrain bases, glitching, or duping.</li>
-          <li>No stream sniping.</li>
-          <li>No racism, slurs, threats, or harassment.</li>
-          <li>No doxxing. Instant permanent ban.</li>
-          <li>No posting private DMs or tickets in public.</li>
-          <li>No impersonating staff.</li>
-          <li>No real-money trading.</li>
-          <li>No advertising other servers or Discords.</li>
-          <li>No spamming chat or voice.</li>
-          <li>Admins may play, but admin tools are for moderation only.</li>
-          <li>Max 15 players per team.</li>
-        </ol>
-        <p style="color:var(--muted);margin:8px 0 0">Report cheaters or appeal bans: open a ticket in Discord with a clip or screenshots.<br>
-        Breaking the rules can get you a warning, timeout, or ban. - the TETANUS owner</p>
-      </details>
+    <div class="wrap">
+      <h2>Server Rules</h2>
+      <div class="card">
+        <p style="margin:0 0 6px">Vanilla Rust. Map wipes only, so your blueprints always stay.</p>
+        <details class="rules-details">
+          <summary>All 14 rules — no cheating, no toxicity, team limit 15</summary>
+          <ol class="rules">
+            <li>No cheating, scripts, macros, or ESP. Permanent ban.</li>
+            <li>If anyone on your team cheats, the whole team can be banned.</li>
+            <li>No ban evasion with alt accounts.</li>
+            <li>No bug abuse: no rock or terrain bases, glitching, or duping.</li>
+            <li>No stream sniping.</li>
+            <li>No racism, slurs, threats, or harassment.</li>
+            <li>No doxxing. Instant permanent ban.</li>
+            <li>No posting private DMs or tickets in public.</li>
+            <li>No impersonating staff.</li>
+            <li>No real-money trading.</li>
+            <li>No advertising other servers or Discords.</li>
+            <li>No spamming chat or voice.</li>
+            <li>Admins may play, but admin tools are for moderation only.</li>
+            <li>Max 15 players per team.</li>
+          </ol>
+          <p style="color:var(--muted);margin:8px 0 0">Report cheaters or appeal bans: open a ticket in Discord with a clip or screenshots.<br>
+          Breaking the rules can get you a warning, timeout, or ban. - the TETANUS owner</p>
+        </details>
+      </div>
     </div>
   </section>
 
-
-  <div class="end-row">
+  <div class="wrap end-row">
   <section id="rustyloot">
     <h2>Free $2 + 3 Cases</h2>
     <div class="card rl-banner">
@@ -435,26 +632,6 @@
   TETANUS No BP Wipe &bull; North America vanilla Rust &bull; Run by the TETANUS owner<br>
   Not affiliated with Facepunch Studios. Partner offer is 18+ only; gamble responsibly.
 </footer>
-
-<aside class="sponsor-float" aria-label="RustyLoot offer: free $2 and 3 cases with code TETANUS">
-  <div class="sponsor-art">
-    <img src="assets/sponsor-mascot.png" alt="">
-  </div>
-  <a class="sponsor-card" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">
-    <div class="crate-wrap crate-anim sponsor-crate" aria-hidden="true">
-      <img src="assets/tetanus-loot-crate.png" alt="">
-      <span class="crate-shine"></span>
-    </div>
-    <div class="sponsor-copy">
-      <span class="sponsor-reward">FREE $2 + 3 CASES</span>
-      <span class="sponsor-sub">Use code TETANUS</span>
-      <span class="sponsor-extra">Plus active rakeback</span>
-    </div>
-  </a>
-  <p class="sponsor-legal">18+ only. Gamble responsibly. <a href="#rustyloot">Details</a>.</p>
-</aside>
-
-
 
 <script>
   // Thursday, January 7, 2027, 11:00 AM Pacific Standard Time (UTC-8) = 19:00 UTC
@@ -531,26 +708,32 @@
     }
   });
 
-  /* Hide the wide-desktop mascot when it would cover mid-page or footer content. */
+
+  /* Dismiss the corner RustyLoot promo for this tab. */
   (function(){
-    var floatEl = document.querySelector(".sponsor-float");
-    if (!floatEl) return;
-    var watch = ["#connect", "#rust-update", "#rustyloot", "#discord", "footer"].map(function(s){ return document.querySelector(s); }).filter(Boolean);
-    function check(){
-      if (window.matchMedia && !window.matchMedia("(min-width:1200px)").matches) {
-        floatEl.classList.remove("no-mascot");
+    var el = document.getElementById("sponsor-float");
+    var btn = document.getElementById("sponsor-close");
+    if (!el || !btn) return;
+    try {
+      if (sessionStorage.getItem("tetanus.sponsor.dismissed") === "1") {
+        el.classList.add("dismissed");
         return;
       }
-      var box = floatEl.getBoundingClientRect();
-      var hits = watch.some(function(el){
-        var r = el.getBoundingClientRect();
-        return r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.left + box.width;
-      });
-      floatEl.classList.toggle("no-mascot", hits);
-    }
-    window.addEventListener("scroll", check, {passive:true});
-    window.addEventListener("resize", check);
-    check();
+    } catch (e) {}
+    btn.addEventListener("click", function(){
+      el.classList.add("dismissed");
+      try { sessionStorage.setItem("tetanus.sponsor.dismissed", "1"); } catch (e) {}
+    });
+  })();
+
+  /* Map: click opens the full-size image in a lightbox (the plain link still opens the file if JS is off). */
+  (function(){
+    var dlg = document.getElementById("map-modal");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    function open(e){ e.preventDefault(); dlg.showModal(); }
+    ["map-open", "map-open2"].forEach(function(id){ var a = document.getElementById(id); if (a) a.addEventListener("click", open); });
+    document.getElementById("map-close").addEventListener("click", function(){ dlg.close(); });
+    dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
   })();
 </script>
 <script src="assets/auth-config.js"></script>
