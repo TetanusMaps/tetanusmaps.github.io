@@ -65,13 +65,94 @@
   ol.rules{margin:0; padding-left:22px}
   ol.rules li{margin:6px 0}
   footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); text-align:center; font-size:14px}
-  @media (max-width:720px){ .map{grid-template-columns:1fr} .count{gap:8px} }
+
+  /* RustyLoot promo (preview only — not live) */
+  .rl-banner{display:grid; grid-template-columns:1.4fr auto; gap:18px; align-items:center}
+  .rl-kicker{display:inline-block; margin:0 0 8px; padding:4px 10px; border:1px solid var(--rust);
+             color:var(--rust2); letter-spacing:.16em; font-size:11px; text-transform:uppercase; border-radius:999px}
+  .rl-code{display:inline-flex; align-items:center; gap:8px; margin:10px 0 12px; background:#0b0908;
+           border:1px dashed var(--rust); border-radius:10px; padding:10px 14px; font-size:clamp(18px,3vw,26px);
+           letter-spacing:.12em; font-weight:700; color:#fff}
+  .rl-code b{color:var(--rust2)}
+  .rl-legal{margin:12px 0 0; color:var(--muted); font-size:13px}
+  .rl-legal a{color:var(--muted)}
+
+  body{padding-bottom:24px}
+  .hero-art{position:relative}
+  header.hero img.banner{width:100%; max-height:520px; object-fit:cover; display:block; border-bottom:3px solid var(--rust)}
+  .wipe-float{
+    position:absolute; top:14px; left:14px; z-index:5;
+    width:min(280px, calc(100% - 28px));
+    background:rgba(8,6,5,.82); border:1px solid rgba(226,98,27,.45);
+    border-radius:12px; padding:10px 12px 12px;
+    backdrop-filter:blur(8px); box-shadow:0 12px 28px rgba(0,0,0,.5);
+    text-align:left;
+  }
+  .wipe-float .wf-kicker{display:block; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--rust2); font-weight:700; margin:0 0 8px}
+  .wipe-float .count{grid-template-columns:repeat(4,1fr); gap:6px; margin:0}
+  .wipe-float .count div{padding:8px 2px; border-radius:8px; background:#0b0908}
+  .wipe-float .count b{font-size:clamp(20px,4vw,28px); color:var(--rust2)}
+  .wipe-float .count span{margin-top:4px; font-size:9px; letter-spacing:.14em}
+  .wipe-float .wf-when{margin:8px 0 0; font-size:11px; line-height:1.35; color:var(--cream)}
+  .wipe-float .wf-when small{display:block; color:var(--muted); font-size:10px}
+
+  .sponsor-float{
+    position:fixed; left:16px; bottom:16px; z-index:40;
+    width:min(320px, calc(100vw - 32px));
+    display:flex; flex-direction:column; align-items:stretch;
+    pointer-events:none;
+    filter:drop-shadow(0 16px 28px rgba(0,0,0,.6));
+  }
+  .sponsor-float a, .sponsor-float button{pointer-events:auto}
+  .sponsor-art{height:260px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+    pointer-events:none; margin-bottom:-1px}
+  .sponsor-art img{height:100%; width:auto; max-width:100%; object-fit:contain; object-position:center bottom; display:block}
+  .sponsor-bar{
+    pointer-events:auto;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#000; border:1px solid rgba(255,255,255,.12); border-bottom:0;
+    padding:8px 10px; min-height:44px;
+  }
+  .sponsor-logo{height:26px; width:auto; max-width:58%; object-fit:contain; object-position:left center; display:block}
+  a.sponsor-cta{
+    flex-shrink:0; border-radius:6px; padding:8px 12px; font-size:11px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
+    color:#1a0d06; background:linear-gradient(180deg,#ffc85a,#ffb135);
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  a.sponsor-cta:hover{filter:brightness(1.08)}
+  .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
+    background:#000; border:1px solid rgba(255,255,255,.12); border-top:0; padding:6px 10px 8px}
+  .sponsor-legal a{color:var(--muted)}
+  footer{padding-bottom:280px}
+  @media (max-width:720px){
+    .sponsor-art{height:160px}
+    .sponsor-float{left:10px; bottom:10px; width:min(260px, calc(100vw - 20px))}
+    .wipe-float{top:8px; left:8px; width:min(220px, calc(100% - 16px)); padding:8px}
+    .wipe-float .count b{font-size:18px}
+    footer{padding-bottom:220px}
+  }
+  @media (max-width:720px){ .rl-banner{grid-template-columns:1fr} .map{grid-template-columns:1fr} .count{gap:8px} }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="banner" src="assets/header.jpg" alt="TETANUS No BP Wipe - Vanilla, Monthly, NA">
+  <div class="hero-art">
+    <img class="banner" src="assets/header.jpg" alt="TETANUS No BP Wipe - Vanilla, Monthly, NA">
+    <aside class="wipe-float" aria-label="Next map wipe countdown">
+      <span class="wf-kicker">Next map wipe</span>
+      <div class="count" aria-live="polite">
+        <div><b id="fd">--</b><span>Days</span></div>
+        <div><b id="fh">--</b><span>Hrs</span></div>
+        <div><b id="fm">--</b><span>Min</span></div>
+        <div><b id="fs">--</b><span>Sec</span></div>
+      </div>
+      <p class="wf-when">Thu, Jan 7, 2027 · 11:00 AM Pacific
+        <small>Map only. Blueprints stay.</small></p>
+    </aside>
+  </div>
   <div class="wrap">
     <span class="tag">North America &bull; Community &bull; Vanilla 1x</span>
     <h1>TETANUS No BP Wipe</h1>
@@ -80,6 +161,7 @@
       <a class="btn primary" href="steam://connect/157.85.91.137:28015">Join Server</a>
       <a class="btn ghost" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Join Discord</a>
       <a class="btn ghost" href="leaderboard/">Leaderboard</a>
+      <a class="btn ghost" href="#rustyloot">Use code TETANUS</a>
     </div>
   </div>
 </header>
@@ -161,6 +243,23 @@
     </div>
   </section>
 
+
+  <section id="rustyloot">
+    <h2>Use Code TETANUS on RustyLoot</h2>
+    <div class="card rl-banner">
+      <div>
+        <span class="rl-kicker">Supports the server</span>
+        <p style="margin:0 0 6px; font-size:clamp(16px,2.2vw,20px)">New players who sign up with our code get <b>$2</b> and <b>3 free cases</b>.</p>
+        <div class="rl-code">CODE: <b>TETANUS</b></div>
+        <div class="actions">
+          <a class="btn primary" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">Open RustyLoot</a>
+          <button class="ghost" id="copy-code" type="button">Copy code</button>
+        </div>
+        <p class="rl-legal">18+ only. Gamble responsibly. If you have a problem with gambling, visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">ncpgambling.org</a>. TETANUS is not a gambling site and is not affiliated with Facepunch or Valve.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="discord">
     <h2>Discord</h2>
     <div class="card" style="text-align:center">
@@ -174,29 +273,59 @@
 <footer>
   <img src="assets/logo.png" alt="" width="64" height="64" style="border-radius:50%"><br>
   TETANUS No BP Wipe &bull; North America vanilla Rust &bull; Run by the TETANUS owner<br>
-  Not affiliated with Facepunch Studios.
+  Not affiliated with Facepunch Studios. Partner offer is 18+ only; gamble responsibly.
 </footer>
+
+<aside class="sponsor-float" aria-label="RustyLoot partner offer">
+  <div class="sponsor-art">
+    <img src="assets/sponsor-mascot.png" alt="Original TETANUS hazmat mascot holding a TETANUS sign">
+  </div>
+  <div class="sponsor-bar">
+    <img class="sponsor-logo" src="assets/rustyloot-wordmark.png" alt="RustyLoot">
+    <a class="sponsor-cta" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">CODE: TETANUS</a>
+  </div>
+  <p class="sponsor-legal">$2 + 3 free cases for new players. 18+ only. <a href="#rustyloot">Gamble responsibly</a>.</p>
+</aside>
+
+
 
 <script>
   // Thursday, January 7, 2027, 11:00 AM Pacific Standard Time (UTC-8) = 19:00 UTC
   var target = Date.UTC(2027, 0, 7, 19, 0, 0);
   function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function setPair(id, val){
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
   function tick(){
     var diff = target - Date.now();
+    var days, hours, mins, secs;
     if (diff <= 0) {
-      document.getElementById("d").textContent = "0";
-      document.getElementById("h").textContent = "00";
-      document.getElementById("m").textContent = "00";
-      document.getElementById("s").textContent = "00";
-      return;
+      days = "0"; hours = "00"; mins = "00"; secs = "00";
+    } else {
+      var s = Math.floor(diff / 1000);
+      days = String(Math.floor(s / 86400));
+      hours = pad(Math.floor(s % 86400 / 3600));
+      mins = pad(Math.floor(s % 3600 / 60));
+      secs = pad(s % 60);
     }
-    var s = Math.floor(diff / 1000);
-    document.getElementById("d").textContent = Math.floor(s / 86400);
-    document.getElementById("h").textContent = pad(Math.floor(s % 86400 / 3600));
-    document.getElementById("m").textContent = pad(Math.floor(s % 3600 / 60));
-    document.getElementById("s").textContent = pad(s % 60);
+    setPair("d", days); setPair("h", hours); setPair("m", mins); setPair("s", secs);
+    setPair("fd", days); setPair("fh", hours); setPair("fm", mins); setPair("fs", secs);
   }
   tick(); setInterval(tick, 1000);
+
+  document.getElementById("copy-code").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy code"; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText("TETANUS").then(done, function(){});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = "TETANUS"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
 
   document.getElementById("copy").addEventListener("click", function(){
     var text = document.getElementById("cmd").textContent;
