@@ -142,15 +142,47 @@
   }
 
   /* RustyLoot promo (preview only — not live) */
-  .rl-banner{display:grid; grid-template-columns:1.4fr auto; gap:18px; align-items:center}
+  .rl-banner{display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center}
   .rl-kicker{display:inline-block; margin:0 0 8px; padding:4px 10px; border:1px solid var(--rust);
              color:var(--rust2); letter-spacing:.16em; font-size:11px; text-transform:uppercase; border-radius:999px}
-  .rl-code{display:inline-flex; align-items:center; gap:8px; margin:10px 0 12px; background:#0b0908;
-           border:1px dashed var(--rust); border-radius:10px; padding:10px 14px; font-size:clamp(18px,3vw,26px);
+  .rl-headline{margin:0 0 6px; font-size:clamp(28px,5vw,44px); line-height:1.05; font-weight:900;
+               letter-spacing:.04em; text-transform:uppercase; color:var(--rust2);
+               text-shadow:0 0 22px rgba(226,98,27,.4)}
+  .rl-sub{margin:0 0 4px; font-size:clamp(16px,2.2vw,20px); color:var(--cream)}
+  .rl-extra{margin:0 0 14px; color:var(--muted); font-size:14px}
+  .rl-code{display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; background:#0b0908;
+           border:1px dashed var(--rust); border-radius:10px; padding:10px 14px; font-size:clamp(16px,2.4vw,22px);
            letter-spacing:.12em; font-weight:700; color:#fff}
   .rl-code b{color:var(--rust2)}
-  .rl-legal{margin:12px 0 0; color:var(--muted); font-size:13px}
+  .rl-legal{margin:12px 0 0; color:var(--muted); font-size:12px}
   .rl-legal a{color:var(--muted)}
+  #rustyloot{scroll-margin-top:16px; scroll-margin-bottom:200px; padding-bottom:28px}
+  .crate-wrap{position:relative; display:inline-flex; align-items:center; justify-content:center;
+              overflow:hidden; flex-shrink:0}
+  .crate-wrap img{display:block; width:100%; height:auto; object-fit:contain; position:relative; z-index:1}
+  .crate-shine{position:absolute; inset:-20% -40%; z-index:2; pointer-events:none;
+               background:linear-gradient(105deg, transparent 35%, rgba(255,200,120,.0) 40%,
+                 rgba(255,230,180,.55) 50%, rgba(255,200,120,0) 60%, transparent 65%);
+               animation:shine-sweep 3.6s ease-in-out infinite}
+  .rl-crate{width:min(200px,32vw)}
+  .sponsor-crate{width:76px}
+  @keyframes crate-bob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  @keyframes crate-glow{
+    0%,100%{filter:drop-shadow(0 0 6px rgba(255,138,61,.35))}
+    50%{filter:drop-shadow(0 0 16px rgba(255,138,61,.75))}
+  }
+  @keyframes shine-sweep{
+    0%{transform:translateX(-130%) skewX(-18deg); opacity:0}
+    18%{opacity:.7}
+    45%,100%{transform:translateX(130%) skewX(-18deg); opacity:0}
+  }
+  .crate-anim{animation:crate-bob 2.8s ease-in-out infinite, crate-glow 2.8s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){
+    .crate-anim,.crate-shine{animation:none}
+  }
 
   body{padding-bottom:24px}
   .hero-art{position:relative}
@@ -174,41 +206,47 @@
 
   .sponsor-float{
     position:fixed; left:16px; bottom:16px; z-index:40;
-    width:min(320px, calc(100vw - 32px));
+    width:min(360px, calc(100vw - 32px));
     display:flex; flex-direction:column; align-items:stretch;
     pointer-events:none;
     filter:drop-shadow(0 16px 28px rgba(0,0,0,.6));
   }
   .sponsor-float a, .sponsor-float button{pointer-events:auto}
-  .sponsor-art{height:260px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
-    pointer-events:none; margin-bottom:-1px}
+  .sponsor-art{display:none}
+  @media (min-width:1200px){
+    .sponsor-art{height:180px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+      pointer-events:none; margin-bottom:-1px}
+  }
   .sponsor-art img{height:100%; width:auto; max-width:100%; object-fit:contain; object-position:center bottom; display:block}
-  .sponsor-bar{
+  a.sponsor-card{
     pointer-events:auto;
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:#000; border:1px solid rgba(255,255,255,.12); border-bottom:0;
-    padding:8px 10px; min-height:44px;
+    display:flex; align-items:center; gap:10px;
+    background:#000; border:1px solid rgba(255,255,255,.14); border-bottom:0;
+    padding:10px 12px; text-decoration:none; color:inherit;
   }
-  .sponsor-logo{height:26px; width:auto; max-width:58%; object-fit:contain; object-position:left center; display:block}
-  a.sponsor-cta{
-    flex-shrink:0; border-radius:6px; padding:8px 12px; font-size:11px; font-weight:900;
-    letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
-    color:#1a0d06; background:linear-gradient(180deg,#ffc85a,#ffb135);
-    display:inline-flex; align-items:center; justify-content:center;
-  }
-  a.sponsor-cta:hover{filter:brightness(1.08)}
+  a.sponsor-card:hover .sponsor-reward{filter:brightness(1.08)}
+  .sponsor-copy{min-width:0; display:flex; flex-direction:column; gap:2px}
+  .sponsor-reward{font-size:clamp(18px,2.3vw,22px); line-height:1.05; font-weight:900;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--rust2)}
+  .sponsor-sub{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cream)}
+  .sponsor-extra{font-size:11px; color:var(--muted)}
   .sponsor-legal{pointer-events:auto; margin:0; font-size:10px; color:#b3a497; text-align:left; line-height:1.3;
-    background:#000; border:1px solid rgba(255,255,255,.12); border-top:0; padding:6px 10px 8px}
+    background:#000; border:1px solid rgba(255,255,255,.14); border-top:0; padding:5px 12px 7px}
   .sponsor-legal a{color:var(--muted)}
-  footer{padding-bottom:280px}
+  footer{padding-bottom:200px}
+  @media (min-width:1200px){ footer{padding-bottom:340px} }
   @media (max-width:720px){
-    .sponsor-art{height:160px}
-    .sponsor-float{left:10px; bottom:10px; width:min(260px, calc(100vw - 20px))}
+    .sponsor-art{display:none}
+    .sponsor-float{left:10px; bottom:10px; width:min(340px, calc(100vw - 20px))}
+    .sponsor-reward{font-size:18px}
     .wipe-float{top:8px; left:8px; width:min(220px, calc(100% - 16px)); padding:8px}
     .wipe-float .count b{font-size:18px}
-    footer{padding-bottom:220px}
+    footer{padding-bottom:150px}
+    .rl-banner{grid-template-columns:1fr; justify-items:center; text-align:center}
+    .rl-crate{width:min(160px,50vw)}
+    .map{grid-template-columns:1fr}
+    .count{gap:8px}
   }
-  @media (max-width:720px){ .rl-banner{grid-template-columns:1fr} .map{grid-template-columns:1fr} .count{gap:8px} }
 </style>
 </head>
 <body>
@@ -236,7 +274,7 @@
       <a class="btn primary" href="steam://connect/157.85.91.137:28015">Join Server</a>
       <a class="btn ghost" href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Join Discord</a>
       <a class="btn ghost" href="leaderboard/">Leaderboard</a>
-      <a class="btn ghost" href="#rustyloot">Use code TETANUS</a>
+      <a class="btn ghost" href="#rustyloot" title="Free $2 + 3 cases with code TETANUS on RustyLoot">Free $2 + 3 Cases</a>
     </div>
   </div>
 </header>
@@ -342,17 +380,23 @@
 
 
   <section id="rustyloot">
-    <h2>Use Code TETANUS on RustyLoot</h2>
+    <h2>Free $2 + 3 Cases</h2>
     <div class="card rl-banner">
       <div>
-        <span class="rl-kicker">Supports the server</span>
-        <p style="margin:0 0 6px; font-size:clamp(16px,2.2vw,20px)">New players who sign up with our code get <b>$2</b> and <b>3 free cases</b>.</p>
+        <span class="rl-kicker">RustyLoot · Supports the server</span>
+        <p class="rl-headline">FREE $2 + 3 CASES</p>
+        <p class="rl-sub">Use code <b>TETANUS</b> when you sign up.</p>
+        <p class="rl-extra">Also unlocks active rakeback.</p>
         <div class="rl-code">CODE: <b>TETANUS</b></div>
         <div class="actions">
           <a class="btn primary" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">Open RustyLoot</a>
           <button class="ghost" id="copy-code" type="button">Copy code</button>
         </div>
         <p class="rl-legal">18+ only. Gamble responsibly. If you have a problem with gambling, visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">ncpgambling.org</a>. TETANUS is not a gambling site and is not affiliated with Facepunch or Valve.</p>
+      </div>
+      <div class="crate-wrap crate-anim rl-crate" aria-hidden="true">
+        <img src="assets/tetanus-loot-crate.png" alt="">
+        <span class="crate-shine"></span>
       </div>
     </div>
   </section>
@@ -373,15 +417,22 @@
   Not affiliated with Facepunch Studios. Partner offer is 18+ only; gamble responsibly.
 </footer>
 
-<aside class="sponsor-float" aria-label="RustyLoot partner offer">
+<aside class="sponsor-float" aria-label="RustyLoot offer: free $2 and 3 cases with code TETANUS">
   <div class="sponsor-art">
-    <img src="assets/sponsor-mascot.png" alt="Original TETANUS hazmat mascot holding a TETANUS sign">
+    <img src="assets/sponsor-mascot.png" alt="">
   </div>
-  <div class="sponsor-bar">
-    <img class="sponsor-logo" src="assets/rustyloot-wordmark.png" alt="RustyLoot">
-    <a class="sponsor-cta" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">CODE: TETANUS</a>
-  </div>
-  <p class="sponsor-legal">$2 + 3 free cases for new players. 18+ only. <a href="#rustyloot">Gamble responsibly</a>.</p>
+  <a class="sponsor-card" href="https://rustyloot.gg/r/TETANUS" target="_blank" rel="noopener sponsored">
+    <div class="crate-wrap crate-anim sponsor-crate" aria-hidden="true">
+      <img src="assets/tetanus-loot-crate.png" alt="">
+      <span class="crate-shine"></span>
+    </div>
+    <div class="sponsor-copy">
+      <span class="sponsor-reward">FREE $2 + 3 CASES</span>
+      <span class="sponsor-sub">Use code TETANUS</span>
+      <span class="sponsor-extra">Plus active rakeback</span>
+    </div>
+  </a>
+  <p class="sponsor-legal">18+ only. Gamble responsibly. <a href="#rustyloot">Details</a>.</p>
 </aside>
 
 
