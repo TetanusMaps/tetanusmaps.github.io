@@ -403,6 +403,56 @@
     .embers{display:none}
     html{scroll-behavior:auto}
   }
+  /* ---------- $20 STEAM GIFT CARD GIVEAWAY ---------- */
+  .giveaway{padding:clamp(18px,2.4vw,36px) 0 0}
+  .gw{
+    position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--rust);
+    background:
+      radial-gradient(ellipse 60% 120% at 100% 0%, rgba(226,98,27,.28), transparent 70%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(226,98,27,.12), 0 0 34px rgba(226,98,27,.14);
+    padding:clamp(16px,1.8vw,30px);
+    display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto; gap:clamp(16px,2vw,40px); align-items:center;
+  }
+  .gw::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg,var(--rust2),var(--rust))}
+  .gw-kicker{display:inline-block; padding:4px 12px; border:1px solid var(--rust); color:var(--rust2);
+             letter-spacing:.18em; font-size:11px; font-weight:700; text-transform:uppercase; border-radius:999px; background:rgba(13,11,10,.5)}
+  .gw-title{margin:10px 0 6px; font-size:clamp(24px,2.4vw,46px); line-height:1.08; font-weight:900;
+            letter-spacing:.03em; text-transform:uppercase; color:#fff; text-shadow:0 0 24px rgba(226,98,27,.4)}
+  .gw-title .gw-amt{color:var(--rust2)}
+  .gw-lead{margin:0; font-size:clamp(15px,1.1vw,21px); color:var(--cream)}
+  .gw-rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .gw-rules li{position:relative; padding-left:26px; font-size:clamp(14px,1vw,19px); color:var(--cream); line-height:1.45}
+  .gw-rules li::before{content:""; position:absolute; left:4px; top:.55em; width:9px; height:9px; border-radius:2px;
+                       background:var(--rust); transform:rotate(45deg)}
+  .gw-rules b{color:#fff}
+  .gw-rules code{background:#0b0908; border:1px dashed var(--rust); border-radius:6px; padding:1px 7px; color:#fff;
+                 font-family:ui-monospace,Consolas,monospace; font-size:.95em}
+  .gw-side{display:flex; flex-direction:column; align-items:stretch; gap:10px; min-width:clamp(200px,16vw,300px)}
+  .gw-cd{background:#0b0908; border:1px solid var(--line); border-radius:12px; padding:10px 12px; text-align:center}
+  .gw-cd .gw-cd-k{display:block; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .gw-cd-nums{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .gw-cd-nums b{display:block; font-size:clamp(22px,1.8vw,36px); color:var(--rust2); font-variant-numeric:tabular-nums; line-height:1}
+  .gw-cd-nums span{display:block; margin-top:4px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .gw-side .btn{width:100%}
+  h2.gw-title{border-left:0; padding-left:0}
+  .gw-fine{grid-column:1 / -1; margin:0; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+  @media (min-width:900px){ /* keep clear of the fixed corner RustyLoot promo */
+    .giveaway .wrap{padding-right:clamp(340px,19vw,380px)}
+  }
+  @media (max-width:1199px){
+    .gw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .gw-side{grid-column:1 / -1; flex-direction:row; align-items:center; flex-wrap:wrap}
+    .gw-cd{flex:1 1 220px}
+    .gw-side .btn{flex:1 1 220px; width:auto}
+  }
+  @media (max-width:760px){
+    .gw{grid-template-columns:1fr; gap:14px; padding:18px 16px 16px 20px}
+    .gw-side{flex-direction:column; align-items:stretch}
+    .gw-cd, .gw-side .btn{flex:none; width:100%}
+    .gw-title{font-size:clamp(24px,7.4vw,32px)}
+  }
+
 </style>
 </head>
 <body>
@@ -461,6 +511,36 @@
     <p class="sponsor-legal">18+ only. Gamble responsibly. <a href="#rustyloot">Details</a>.</p>
   </div>
 </aside>
+
+<section class="giveaway" id="giveaway" aria-labelledby="gw-title">
+  <div class="wrap">
+    <div class="gw">
+      <div class="gw-head">
+        <span class="gw-kicker">Free to enter &bull; Ends Jan 6</span>
+        <h2 class="gw-title" id="gw-title"><span aria-hidden="true">&#127873;</span> <span class="gw-amt">$20 Steam Gift Card</span> Giveaway</h2>
+        <p class="gw-lead">Free to enter, nothing to buy, just play.</p>
+      </div>
+      <ul class="gw-rules">
+        <li>Play at least <b>10 hours</b> on TETANUS between now and <b>Jan 6, 2027</b> = <b>1 entry</b>.</li>
+        <li>Every extra <b>5 hours</b> = <b>+1 entry</b> (10h = 1, 15h = 2, 20h = 3...).</li>
+        <li>The server tracks your playtime automatically. Type <code>/playtime</code> in game to check your hours.</li>
+        <li>One winner is picked on <b>Jan 6</b> with a weighted random draw, live in the <a href="https://tetanus.gg/discord/">Discord</a>. You must be in the Discord to claim.</li>
+      </ul>
+      <div class="gw-side">
+        <div class="gw-cd" id="gw-countdown" aria-label="Time left until the giveaway draw">
+          <span class="gw-cd-k" id="gw-cd-label">Draw in</span>
+          <div class="gw-cd-nums">
+            <div><b id="gwd">--</b><span>Days</span></div>
+            <div><b id="gwh">--</b><span>Hrs</span></div>
+            <div><b id="gwm">--</b><span>Min</span></div>
+          </div>
+        </div>
+        <a class="btn ghost" href="https://tetanus.gg/discord/">Join Discord</a>
+      </div>
+      <p class="gw-fine">No purchase necessary. One winner. Staff and their accounts not eligible.</p>
+    </div>
+  </div>
+</section>
 
 <main>
 
@@ -734,6 +814,32 @@
     ["map-open", "map-open2"].forEach(function(id){ var a = document.getElementById(id); if (a) a.addEventListener("click", open); });
     document.getElementById("map-close").addEventListener("click", function(){ dlg.close(); });
     dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+<script>
+  // Giveaway draw day: Wednesday, January 6, 2027 (Pacific). Counts down to 12:00 AM PT Jan 6 = 08:00 UTC.
+  (function(){
+    var end = Date.UTC(2027, 0, 6, 8, 0, 0);
+    var gone = Date.UTC(2027, 0, 7, 8, 0, 0); // hide the section after Jan 6, 2027 (Pacific)
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    function set(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
+    function gwTick(){
+      var now = Date.now();
+      var sec = document.getElementById("giveaway");
+      if (sec && now >= gone) { sec.hidden = true; return; }
+      var diff = end - now;
+      if (diff <= 0) {
+        var lab = document.getElementById("gw-cd-label");
+        if (lab) lab.textContent = "Draw day is here";
+        set("gwd", "0"); set("gwh", "00"); set("gwm", "00");
+        return;
+      }
+      var t = Math.floor(diff / 1000);
+      set("gwd", String(Math.floor(t / 86400)));
+      set("gwh", p(Math.floor(t % 86400 / 3600)));
+      set("gwm", p(Math.floor(t % 3600 / 60)));
+    }
+    gwTick(); setInterval(gwTick, 30000);
   })();
 </script>
 <script src="assets/auth-config.js"></script>
