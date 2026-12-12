@@ -1,224 +1,112 @@
 (function(){
-  'use strict';
-  var PAGE = 50;
-  var DATA_URL = {wipe:'../data/this-wipe.json', all:'../data/all-time.json'};
-  var cache = {};
-  var state = {period:'wipe', cat:null, q:'', limit:PAGE, me:null};
-  var el = function(id){return document.getElementById(id);};
+'use strict';
+var DATA_URL = new URLSearchParams(location.search).get('data') || '../data/board.json';
+var $ = function(id){return document.getElementById(id);};
+var state = {when:'wipe', cat:'pvp_kills', who:'all', names:true};
+var board = null;
 
+function icon(id){ var svg=(window.LB_ICONS||{})[id]; if(!svg) return null; var e=h('span','ico'); e.innerHTML=svg; return e; }
   function h(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
-  function fmt(n, key){
-    if(key==='KD') return Number(n).toFixed(2);
-    return Number(n||0).toLocaleString('en-US');
-  }
-  function avatar(p, size){
-    var a = h('span','avatar');
-    var letter = (p.name||'?').trim().charAt(0).toUpperCase() || '?';
-    if(p.avatar){
-      var img = new Image(); img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer';
-      img.onerror=function(){a.textContent=letter;};
-      img.src=p.avatar; a.appendChild(img);
-    } else { a.textContent=letter; }
-    return a;
-  }
-  function profileUrl(p){return 'https://steamcommunity.com/profiles/'+p.id;}
+function fmt(v, f){
+  if(f==='f2') return Number(v).toFixed(2);
+  if(f==='pct') return Number(v).toFixed(1)+'%';
+  if(f==='m') return Number(v).toLocaleString('en-US',{maximumFractionDigits:1})+' m';
+  return Number(v).toLocaleString('en-US');
+}
+function readHash(){
+  var p = new URLSearchParams(location.hash.slice(1));
+  if(p.get('when')) state.when=p.get('when'); if(p.get('cat')) state.cat=p.get('cat');
+  if(p.get('who')) state.who=p.get('who'); if(p.get('names')==='0') state.names=false;
+}
+function writeHash(){
+  var p = new URLSearchParams({when:state.when,cat:state.cat,who:state.who,names:state.names?'1':'0'});
+  history.replaceState(null,'','#'+p.toString());
+}
+var SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z"/></svg>';
 
-  function load(period){
-    if(cache[period]) return Promise.resolve(cache[period]);
-    var bust = Math.floor(Date.now()/60000);
-    return fetch(DATA_URL[period]+'?v='+bust, {cache:'no-cache'}).then(function(r){
-      if(!r.ok) throw new Error(r.status); return r.json();
-    }).then(function(d){cache[period]=d; return d;});
-  }
+function avatar(row, showName){
+  var a = h('span','avatar'+((row.named&&showName)?'':' anon'));
+  if(row.named && showName){
+    if(row.avatar){ var img=new Image(); img.alt=''; img.referrerPolicy='no-referrer'; img.src=row.avatar; a.appendChild(img); }
+    else a.textContent = row.name.charAt(0).toUpperCase();
+  } else a.innerHTML = SILHOUETTE;
+  return a;
+}
+function relTime(iso){
+  var m = Math.max(0, Math.round((Date.now()-Date.parse(iso))/60000));
+  if(m<1) return 'just now'; if(m<60) return m+' min ago';
+  var hrs=Math.round(m/60); return hrs<48 ? hrs+' h ago' : Math.round(hrs/24)+' days ago';
+}
+function showUpdated(){
+  var t = new Date(board.updated);
+  var abs = t.toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  $('updated').textContent = 'Updated '+abs+' PT';
+  $('wipeLabel').textContent = board.wipe_label;
+}
 
-  function catHasAnyStat(d, c){
-    return d.players.some(function(p){
-      if((p.score[c.id]||0)>0) return true;
-      return (c.columns||[]).some(function(col){
-        return col[0]!=='KD' && (p.s[col[0]]||0)>0;
-      });
+function renderControls(){
+  var w = $('when'); w.textContent='';
+  board.whens.forEach(function(x){
+    var b=h('button',x.id===state.when?'on':'',x.label); b.type='button';
+    b.onclick=function(){state.when=x.id; render();}; w.appendChild(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#who button'),function(b){
+    b.classList.toggle('on', b.dataset.v===state.who);
+    b.onclick=function(){state.who=b.dataset.v; render();};
+  });
+  $('showNames').checked = state.names;
+  $('swt').textContent = state.names ? 'Show opted-in names' : 'Names hidden (everyone anonymous)';
+  var cats=$('cats'); cats.textContent='';
+  var groups=[]; board.categories.forEach(function(c){ if(groups.indexOf(c.group)<0) groups.push(c.group); });
+  groups.forEach(function(g){
+    var box=h('div','grp'+(g==='Funny'?' funny':'')); box.appendChild(h('span',null,g)); var inner=h('div');
+    board.categories.filter(function(c){return c.group===g;}).forEach(function(c){
+      var b=h('button','tab'+(c.id===state.cat?' on':'')); b.type='button'; b.setAttribute('role','tab');
+      var ic=icon(c.id); if(ic) b.appendChild(ic);
+      b.appendChild(h('span',null,c.label));
+      b.onclick=function(){state.cat=c.id; render();}; inner.appendChild(b);
     });
-  }
-  function visibleCats(d){
-    // Hide a tab only when nobody has any stat in that category.
-    return d.categories.filter(function(c){ return catHasAnyStat(d, c); });
-  }
-  function ranked(d, catId){
-    // Every tracked player, including 0-score, so the table under the podium is full.
-    return d.players.slice().sort(function(a,b){
-      return (b.score[catId]-a.score[catId])
-        || ((b.s.PVPKills||0)-(a.s.PVPKills||0))
-        || ((b.s.KD||0)-(a.s.KD||0))
-        || ((a.s.Deaths||0)-(b.s.Deaths||0))
-        || a.name.localeCompare(b.name);
-    });
-  }
+    box.appendChild(inner); cats.appendChild(box);
+  });
+}
 
-  function relTime(iso){
-    var t = Date.parse(iso); if(isNaN(t)) return '';
-    var m = Math.max(0, Math.round((Date.now()-t)/60000));
-    if(m<1) return 'just now';
-    if(m<60) return m+' min ago';
-    var hrs = Math.round(m/60); if(hrs<48) return hrs+' h ago';
-    return Math.round(hrs/24)+' days ago';
+function render(){
+  var cat = board.categories.filter(function(c){return c.id===state.cat;})[0] || board.categories[0]; state.cat=cat.id;
+  var when = board.whens.filter(function(x){return x.id===state.when;})[0] || board.whens[0]; state.when=when.id;
+  writeHash(); renderControls();
+  var t=$('catTitle'); t.textContent=''; var ti=icon(cat.id); if(ti) t.appendChild(ti); t.appendChild(h('span',null,cat.label));
+  $('catDesc').textContent = cat.desc || '';
+  var rows = (when.boards[cat.id]||[]);
+  // "Named only" filters the shown top 10 down to opted-in players (re-ranked list keeps original rank numbers).
+  var list = rows.filter(function(r){ return state.who==='all' || (r.named && state.names); });
+  var ol=$('rows'); ol.textContent=''; var empty=$('empty'); empty.hidden=true;
+  $('topBadge').textContent = state.who==='named' ? 'NAMED PLAYERS IN TOP 10' : 'TOP 10';
+  if(!list.length){
+    empty.hidden=false;
+    empty.textContent = rows.length ? (!state.names && state.who==='named' ? 'Names are switched off, so there is nobody to show here.' : 'Nobody in the top 10 here has opted in to showing their name yet.')
+      : 'Nobody has a score in this category yet.';
+    return;
   }
-  function showUpdated(d){
-    var u = el('updated');
-    if(!d || !d.updated){u.textContent='Waiting for the first data sync'; u.className='updated'; return;}
-    var t = new Date(d.updated);
-    var abs = t.toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-    u.textContent = 'Last updated '+abs+' PT ('+relTime(d.updated)+')';
-    u.className = 'updated'+((Date.now()-t.getTime())>3*3600*1000?' stale':'');
-  }
+  var max = Math.max.apply(null, rows.map(function(r){return r.value;}));
+  list.forEach(function(r){
+    var li=h('li','row r'+r.rank);
+    var fill=h('span','bar-fill'); fill.style.width=Math.max(6, Math.round(100*r.value/max))+'%'; li.appendChild(fill);
+    li.appendChild(h('span','rank',String(r.rank)));
+    li.appendChild(avatar(r, state.names));
+    var who=h('span','who'); var shownNamed = r.named && state.names;
+    var nm = shownNamed ? h('a','name',r.name) : h('span','name anon', r.alias);
+    if(shownNamed){ nm.href='https://steamcommunity.com/profiles/'+r.id; nm.target='_blank'; nm.rel='noopener'; }
+    who.appendChild(nm);
+    if(r.detail) who.appendChild(h('span','detail',r.detail));
+    li.appendChild(who);
+    var val=h('span','val'); val.appendChild(h('b',null,fmt(r.value,cat.fmt))); if(cat.fmt==='int') val.appendChild(h('small',null,cat.unit)); li.appendChild(val);
+    ol.appendChild(li);
+  });
+}
 
-  function renderTabs(d, cats){
-    var box = el('catTabs'); box.textContent='';
-    cats.forEach(function(c){
-      var b = h('button','tab'+(c.id===state.cat?' on':''), c.label); b.type='button'; b.setAttribute('role','tab');
-      b.onclick=function(){state.cat=c.id; state.limit=PAGE; render();};
-      box.appendChild(b);
-    });
-    box.hidden = cats.length<2;
-  }
+fetch(DATA_URL,{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+  board=d; readHash(); $('ribbon').hidden=!d.example; showUpdated(); render();
+}).catch(function(){ $('updated').textContent='Could not load stats right now.'; });
 
-  function podiumCard(p, rank, cat){
-    var c = h('div','pod r'+rank+(p.id===state.me?' me':''));
-    c.appendChild(h('div','medal','#'+rank));
-    var a = avatar(p); c.appendChild(a);
-    var n = h('a','pname',p.name); n.href=profileUrl(p); n.target='_blank'; n.rel='noopener'; c.appendChild(n);
-    var sc = h('div','pscore', fmt(p.score[cat.id])); sc.appendChild(h('small',null,'SCORE')); c.appendChild(sc);
-    var st = h('div','pstats');
-    cat.columns.slice(0,4).forEach(function(col){
-      var d = h('div'); d.appendChild(h('b',null,fmt(p.s[col[0]],col[0]))); d.appendChild(h('span',null,col[1])); st.appendChild(d);
-    });
-    c.appendChild(st);
-    return c;
-  }
-
-
-  // ---- Signed in with Steam: "My stats" card ----
-  function renderMine(d, cat, rows){
-    var box = el('mine'); if(!box) return;
-    box.textContent = '';
-    if(!state.me){ box.hidden = true; return; }
-    box.hidden = false;
-    var idx = -1;
-    for(var i=0;i<rows.length;i++){ if(rows[i].id===state.me){ idx=i; break; } }
-    var who = window.TetanusAuth && window.TetanusAuth.user;
-    var head = h('div','mine-head');
-    var title = h('div','mine-title');
-    title.appendChild(h('b',null,'Your stats'));
-    title.appendChild(h('span',null,(state.period==='all'?'All time':'This wipe')+' \u00b7 '+cat.label));
-    head.appendChild(title);
-    if(idx<0){
-      box.appendChild(head);
-      box.appendChild(h('p','mine-none',
-        (who && who.name ? who.name+', you' : 'You')+" aren't on the board yet. Play on the server and your stats show up about 15 minutes later. "+
-        "Admins and players who opted out (/pr optout) are not listed."));
-      return;
-    }
-    var p = rows[idx];
-    var who2 = h('div','mine-who'); who2.appendChild(avatar(p)); who2.appendChild(h('span','n',p.name));
-    head.insertBefore(who2, title);
-    var jump = h('button','btn ghost mine-jump','Jump to me'); jump.type='button'; jump.onclick=jumpToMe; head.appendChild(jump);
-    box.appendChild(head);
-    var grid = h('div','mine-grid');
-    var cells = [['Rank','#'+(idx+1)+' of '+rows.length],['Score',fmt(p.score[cat.id])]];
-    cat.columns.forEach(function(col){ cells.push([col[1], fmt(p.s[col[0]],col[0])]); });
-    cells.forEach(function(c){ var g = h('div'); g.appendChild(h('b',null,c[1])); g.appendChild(h('span',null,c[0])); grid.appendChild(g); });
-    box.appendChild(grid);
-  }
-  function jumpToMe(){
-    var d = cache[state.period]; if(!d) return;
-    var cat = visibleCats(d).filter(function(c){return c.id===state.cat;})[0]; if(!cat) return;
-    var rows = ranked(d, cat.id);
-    var idx = -1; for(var i=0;i<rows.length;i++){ if(rows[i].id===state.me){ idx=i; break; } }
-    if(idx<0) return;
-    state.q=''; el('q').value='';
-    if(idx>=3 && state.limit < idx-2) state.limit = idx-2;
-    render();
-    var target = document.querySelector('tr.me, .pod.me');
-    if(target){
-      target.scrollIntoView({block:'center', behavior:'smooth'});
-      target.classList.add('flash'); setTimeout(function(){ target.classList.remove('flash'); }, 1800);
-    }
-  }
-
-  function render(){
-    var d = cache[state.period];
-    showUpdated(d);
-    var empty = el('empty'), pod = el('podium'), tw = el('tableWrap'), mw = el('moreWrap');
-    pod.textContent=''; el('tbody').textContent=''; el('thead').textContent=''; tw.hidden=true; mw.hidden=true; empty.hidden=true;
-    var cats = visibleCats(d);
-    if(!cats.length){
-      el('catTabs').textContent=''; if(el('mine')) el('mine').hidden=true;
-      empty.hidden=false;
-      empty.textContent = d.updated ? 'No stats recorded yet this wipe. Get out there and make some noise.' :
-        'The leaderboard is warming up. Stats appear here after the first sync with the server.';
-      return;
-    }
-    if(!cats.some(function(c){return c.id===state.cat;})) state.cat = cats[0].id;
-    renderTabs(d, cats);
-    var cat = cats.filter(function(c){return c.id===state.cat;})[0];
-    var rows = ranked(d, cat.id);
-    renderMine(d, cat, rows);
-    var q = state.q.trim();
-
-    if(!q){
-      var order = [2,1,3];
-      order.forEach(function(r){ if(rows[r-1]) pod.appendChild(podiumCard(rows[r-1], r, cat)); });
-    }
-
-    var list = rows.map(function(p,i){return {p:p, rank:i+1};});
-    if(q){
-      var m = q.match(/\d{17}/); var id = m ? m[0] : null; var ql = q.toLowerCase();
-      list = list.filter(function(x){ return id ? x.p.id===id : (x.p.name.toLowerCase().indexOf(ql)>-1 || x.p.id.indexOf(q)===0); });
-      if(!list.length){ empty.hidden=false; empty.textContent='No player found for "'+q+'" in '+cat.label+'.'; return; }
-    } else {
-      list = list.slice(3);
-    }
-    if(!list.length) return;
-
-    var tr = h('tr'); tr.appendChild(h('th',null,'#')); tr.appendChild(h('th',null,'Player')); tr.appendChild(h('th',null,'Score'));
-    cat.columns.forEach(function(c){tr.appendChild(h('th',null,c[1]));});
-    el('thead').appendChild(tr);
-    var shown = list.slice(0, state.limit);
-    shown.forEach(function(x){
-      var r = h('tr', (x.rank<=3?'top3':'')+(x.p.id===state.me?' me':''));
-      r.appendChild(h('td',null,String(x.rank)));
-      var td = h('td'); var a = h('a','pl'); a.href=profileUrl(x.p); a.target='_blank'; a.rel='noopener';
-      a.appendChild(avatar(x.p)); a.appendChild(h('span','n',x.p.name)); td.appendChild(a); r.appendChild(td);
-      r.appendChild(h('td','score',fmt(x.p.score[cat.id])));
-      cat.columns.forEach(function(c){r.appendChild(h('td',null,fmt(x.p.s[c[0]],c[0])));});
-      el('tbody').appendChild(r);
-    });
-    tw.hidden=false;
-    mw.hidden = list.length<=state.limit;
-    var f = el('formulas'); f.textContent='';
-    d.categories.forEach(function(c){var li=h('li'); li.appendChild(h('b',null,c.label+': ')); li.appendChild(document.createTextNode(c.desc)); f.appendChild(li);});
-  }
-
-  function setPeriod(p){
-    state.period=p; state.limit=PAGE;
-    Array.prototype.forEach.call(document.querySelectorAll('#periodTabs .tab'),function(b){b.classList.toggle('on',b.dataset.period===p);});
-    load(p).then(render).catch(function(){
-      el('updated').textContent='Could not load stats right now. Try again in a minute.';
-    });
-  }
-
-  document.querySelectorAll('#periodTabs .tab').forEach(function(b){b.onclick=function(){setPeriod(b.dataset.period);};});
-  el('q').addEventListener('input', function(e){state.q=e.target.value; state.limit=PAGE; if(cache[state.period]) render();});
-  el('more').onclick=function(){state.limit+=PAGE; render();};
-  setInterval(function(){showUpdated(cache[state.period]);}, 30000);
-  // Steam sign-in (assets/auth.js). Does nothing unless the feature flag is on.
-  if(window.TetanusAuth && window.TetanusAuth.enabled){
-    var setMe = function(u){ state.me = u ? u.steamid : null; if(cache[state.period]) render(); };
-    window.TetanusAuth.onChange(setMe);
-    window.TetanusAuth.ready.then(setMe);
-  }
-  // Fill the formula list even before the first render completes.
-  load('wipe').then(function(d){
-    var f = el('formulas'); d.categories.forEach(function(c){var li=h('li'); li.appendChild(h('b',null,c.label+': ')); li.appendChild(document.createTextNode(c.desc)); f.appendChild(li);});
-    render();
-  }).catch(function(){ el('updated').textContent='Could not load stats right now. Try again in a minute.'; });
+$('showNames').addEventListener('change',function(e){state.names=e.target.checked; if(!state.names && state.who==='named') state.who='all'; render();});
 })();

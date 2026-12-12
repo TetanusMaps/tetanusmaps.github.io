@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaderboard | TETANUS No BP Wipe</title>
-<meta name="description" content="Live TETANUS PvP leaderboard: kills, deaths, K/D, headshots, weapons, NPC kills, traps and raiding. This wipe and all time.">
+<meta name="description" content="TETANUS leaderboard: top 10 per category for this wipe, last wipe and all time. Players are anonymous by default.">
 <meta property="og:title" content="TETANUS Leaderboard">
 <meta property="og:description" content="Top players on the TETANUS No BP Wipe Rust server.">
 <meta property="og:image" content="../assets/header.jpg">
@@ -12,61 +12,65 @@
 <link rel="stylesheet" href="leaderboard.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34"><span>TETANUS</span></a>
-    <div class="links">
-      <a href="../">Home</a>
-      <a class="on" href="./">Leaderboard</a>
-      <a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a>
-    </div>
-    <div data-steam-auth-slot></div>
-  </div>
-</nav>
+<div class="preview-ribbon" id="ribbon" hidden>EXAMPLE DATA &middot; these are not real players</div>
+<nav class="topbar"><div class="wrap bar">
+  <a class="brand" href="../"><img class="logo-img" src="../assets/logo.png" alt="" width="34" height="34"><span>TETANUS</span></a>
+  <div class="links"><a href="../">Home</a><a class="on" href="./">Leaderboard</a><a href="https://discord.gg/JgmybAbWrg" target="_blank" rel="noopener">Discord</a></div>
+</div></nav>
 
 <main class="wrap">
   <header class="head">
     <h1>Leaderboard</h1>
-    <p class="sub">TETANUS No BP Wipe &bull; <span id="updated" class="updated">Loading&hellip;</span></p>
+    <p class="sub"><span id="wipeLabel"></span> &middot; <span id="updated"></span></p>
   </header>
 
-  <section id="mine" class="mine" aria-label="Your stats" hidden></section>
+  <section class="controls" aria-label="Filters">
+    <div class="ctl">
+      <label for="when">When</label>
+      <div class="seg" id="when" role="tablist"></div>
+    </div>
+    <div class="ctl">
+      <label>Players</label>
+      <div class="seg" id="who" role="tablist">
+        <button type="button" data-v="all" class="on">Everyone</button>
+        <button type="button" data-v="named">Named only</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label for="showNames">Names</label>
+      <label class="switch"><input type="checkbox" id="showNames" checked><span class="knob"></span><span class="swt" id="swt">Show opted-in names</span></label>
+    </div>
+  </section>
 
-  <div class="tabs period" id="periodTabs" role="tablist" aria-label="Period">
-    <button class="tab on" data-period="wipe" role="tab">This Wipe</button>
-    <button class="tab" data-period="all" role="tab">All Time</button>
-  </div>
+  <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
 
-  <div class="tabs cats" id="catTabs" role="tablist" aria-label="Category"></div>
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="catTitle"></h2>
+        <p class="desc" id="catDesc"></p>
+      </div>
+      <span class="top-badge" id="topBadge">TOP 10</span>
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <p class="empty" id="empty" hidden></p>
+  </section>
 
-  <div class="search">
-    <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="Search player name or Steam ID" aria-label="Search player name or Steam ID">
-  </div>
+  <section class="optin">
+    <div>
+      <h3>Everyone is anonymous by default</h3>
+      <p>Players show up as <b>Survivor XXXX</b>. A way to put your Steam name on the board is coming soon.
+      Admins never appear.</p>
+    </div>
+    <span class="btn soon" aria-disabled="true">Name opt-in coming soon</span>
+  </section>
 
-  <noscript><p class="empty">The leaderboard needs JavaScript.</p></noscript>
-  <p id="empty" class="empty" hidden></p>
-
-  <section id="podium" class="podium" aria-label="Top 3"></section>
-
-  <div class="tablewrap" id="tableWrap" hidden>
-    <table id="tbl">
-      <thead id="thead"></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-  <div class="more" id="moreWrap" hidden><button id="more" class="btn ghost" type="button">Show more</button></div>
-
-  <details class="how">
-    <summary>How scores work</summary>
-    <ul id="formulas"></ul>
-    <p>Admins and players who opted out (<code>/pr optout</code>) are not listed. Stats come from the server's Player Ranks data and refresh about every 15 minutes. &ldquo;All Time&rdquo; adds up every archived wipe plus the current one.</p>
-  </details>
+  <p class="fine">Top 10 per category, refreshed about every 15 minutes from server stats. K/D and headshot % need at least 10 PvP kills.
+  Walls and C4 come from raid tracking. Stats are for the TETANUS server only.</p>
 </main>
 
 <footer><div class="wrap">TETANUS No BP Wipe &bull; <a href="../">Back to the server page</a></div></footer>
-<script src="../assets/auth-config.js"></script>
-<script src="../assets/auth.js"></script>
+<script src="icons.js"></script>
 <script src="leaderboard.js"></script>
 </body>
 </html>

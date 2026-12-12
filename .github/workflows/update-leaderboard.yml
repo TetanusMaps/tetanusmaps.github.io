@@ -56,9 +56,11 @@ jobs:
         if: steps.cfg.outputs.configured == 'true'
         run: pip install --quiet paramiko
 
-      - name: Fetch PlayerRanks.json (read-only, single file)
+      - name: Fetch PlayerRanks.json + optional raid log / fun stats (read-only, exact file names only)
         if: steps.cfg.outputs.configured == 'true'
-        run: python scripts/fetch_playerranks.py --out "$RUNNER_TEMP/PlayerRanks.json"
+        run: |
+          python scripts/fetch_leaderboard_data.py --out "$RUNNER_TEMP/PlayerRanks.json" \
+            --also raidlog=RaidEventLog.json --also funstats=TetanusFunStats.json
 
       - name: Convert to public JSON
         if: steps.cfg.outputs.configured == 'true'
@@ -68,7 +70,27 @@ jobs:
           args=(--input "$RUNNER_TEMP/PlayerRanks.json" --mtime "$(cat "$RUNNER_TEMP/PlayerRanks.json.mtime")" --out data)
           if [ -n "$ARCHIVE_LABEL" ]; then args+=(--archive-label "$ARCHIVE_LABEL"); fi
           python scripts/convert.py "${args[@]}"
-          rm -f "$RUNNER_TEMP/PlayerRanks.json" "$RUNNER_TEMP/PlayerRanks.json.mtime"
+
+      - name: Build anonymous top-10 board (data/board.json)
+        if: steps.cfg.outputs.configured == 'true'
+        env:
+          BOARD_SALT: ${{ secrets.BOARD_SALT }}
+        run: |
+          # Salt keeps anonymous aliases unguessable. If the BOARD_SALT secret is not set, derive a stable
+          # private salt from the SFTP password secret (never printed, never committed).
+          if [ -z "$BOARD_SALT" ]; then
+            BOARD_SALT="$(printf 'tetanus-board-salt|%s' "$SFTP_PASSWORD" | sha256sum | cut -d' ' -f1)"
+            export BOARD_SALT
+            echo "BOARD_SALT secret not set; using derived fallback salt."
+          fi
+          args=(--playerranks "$RUNNER_TEMP/PlayerRanks.json" --out data/board.json --wipe-label "TETANUS No BP Wipe")
+          if [ -f "$RUNNER_TEMP/raidlog.json" ]; then args+=(--raidlog "$RUNNER_TEMP/raidlog.json"); fi
+          if [ -f "$RUNNER_TEMP/funstats.json" ]; then args+=(--funstats "$RUNNER_TEMP/funstats.json"); fi
+          if [ -d data/archive ]; then args+=(--archive-dir data/archive); fi
+          if [ -f data/optin.json ]; then args+=(--optin data/optin.json); fi
+          python scripts/build_board.py "${args[@]}"
+          python scripts/anonymize_legacy.py data
+          rm -f "$RUNNER_TEMP/PlayerRanks.json" "$RUNNER_TEMP/PlayerRanks.json.mtime" "$RUNNER_TEMP/raidlog.json" "$RUNNER_TEMP/funstats.json"
 
       - name: Refresh official Rust news (hourly at most)
         if: steps.cfg.outputs.configured == 'true'
