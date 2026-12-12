@@ -76,6 +76,11 @@ def main():
 
         for label, name in extras:
             path, key = OPTIONAL[name]
+            # The SFTP login lands above the server folder; follow wherever PlayerRanks.json lives.
+            base = posixpath.dirname(remote)            # .../oxide/data
+            oxide_dir = posixpath.dirname(base)         # .../oxide
+            tail = path.split("oxide/", 1)[1]           # data/... or data/RaidTracker/...
+            path = posixpath.join(oxide_dir, tail) if oxide_dir else "oxide/" + tail
             dest = os.path.join(outdir, f"{label}.json")
             try:
                 sftp.stat(path)
