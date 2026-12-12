@@ -84,8 +84,8 @@ function render(){
     return;
   }
   var max = Math.max.apply(null, rows.map(function(r){return r.value;}));
-  list.forEach(function(r){
-    var li=h('li','row r'+r.rank);
+  list.forEach(function(r,idx){
+    var li=h('li','row r'+r.rank); li.style.setProperty('--i', idx);
     var fill=h('span','bar-fill'); fill.style.width=Math.max(6, Math.round(100*r.value/max))+'%'; li.appendChild(fill);
     li.appendChild(h('span','rank',String(r.rank)));
     li.appendChild(avatar(r));
