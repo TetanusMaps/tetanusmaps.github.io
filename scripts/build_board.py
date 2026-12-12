@@ -14,7 +14,7 @@ Names by default (Daniel, Dec 11 2026: players are opted in by playing and opt o
 Players in the plugin's OptOut list are shown under an anonymous alias "Survivor XXXX".
 Output JSON never contains Steam IDs. Names are sanitised and length-capped.
 """
-import argparse, glob, hashlib, json, os, re, sys
+import argparse, glob, hashlib, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 # Never on the board, named or anonymous. Owner account + the undercover account. Extra: env EXCLUDE_IDS=a,b
@@ -149,6 +149,7 @@ def metric(cid, s):
     if cid in FUN_FIELDS: return s.get(FUN_FIELDS[cid], 0), ""
     raise KeyError(cid)
 
+ROW_SID = {}  # id(row) -> steamid (never written)
 NAMES = {}   # steamid -> sanitised display name (never written with the id)
 
 def clean_name(n):
@@ -198,6 +199,7 @@ def top_boards(players, optin, salt, tag):
                 row.update(named=False)
             else:
                 row.update(named=True, name=nm)
+            ROW_SID[id(row)] = sid   # private, in-memory only; never written
             out.append(row)
         boards[c["id"]] = out
     return boards
@@ -211,6 +213,118 @@ def load_optin(path, exclude):
                 av = o.get("avatar") or ""
                 out[sid] = {"name": name, "avatar": av if re.match(r"^https://([a-z0-9.-]+\.)?steamstatic\.com/", av) else None}
     return out
+
+# ---- Steam avatars (Dec 11 2026: Daniel wants players' Steam pictures on the board) ----
+# Resolved server-side from the keyless public profile XML. The cache is keyed by a salted hash of the
+# SteamID (never the ID itself), refreshed about daily, and only the avatar image URL is published.
+AVATAR_REFRESH = 24 * 3600
+AVATAR_RETRY_FAILED = 6 * 3600
+AVATAR_DELAY = 0.35
+AVATAR_HOSTS = {"avatars.steamstatic.com", "avatars.akamai.steamstatic.com"}
+AVATAR_UA = "TETANUS-leaderboard/1.0 (+https://tetanus.gg/leaderboard/)"
+
+def avatar_cache_key(salt, sid):
+    return hashlib.sha256(f"avatar-cache|{salt}|{sid}".encode()).hexdigest()
+
+def publish_avatar_url(url):
+    """Return a safe https://avatars.steamstatic.com/... URL, or None. Rejects anything holding a 17-digit ID."""
+    if not isinstance(url, str) or not url:
+        return None
+    try:
+        p = urllib.parse.urlparse(url.strip())
+    except Exception:
+        return None
+    host = (p.hostname or "").lower()
+    if p.scheme != "https" or not (host == "steamstatic.com" or host.endswith(".steamstatic.com")):
+        return None
+    if not re.fullmatch(r"/[0-9a-f]{40}(_medium|_full)?\.(jpg|jpeg|png|gif)", p.path):
+        return None
+    if host not in AVATAR_HOSTS:
+        host = "avatars.steamstatic.com"   # same image on Steam's other CDN names (fastly etc.)
+    out = f"https://{host}{p.path}"
+    return None if re.search(r"\d{17}", out) else out
+
+def _avatar_from_xml(body):
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        return None
+    if root.tag.split("}")[-1].lower() != "profile":
+        return None
+    found = {}
+    for el in list(root):
+        found[el.tag.split("}")[-1].lower()] = (el.text or "").strip()
+    for k in ("avatarmedium", "avatarfull", "avataricon"):
+        if found.get(k):
+            u = publish_avatar_url(found[k])
+            if u: return u
+    return ""
+
+def _fetch_avatar(sid):
+    req = urllib.request.Request(f"https://steamcommunity.com/profiles/{sid}/?xml=1",
+                                 headers={"User-Agent": AVATAR_UA, "Accept": "application/xml,text/xml;q=0.9,*/*;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            body = r.read(100_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            return "rate_limited"
+        return None
+    except Exception:
+        return None
+    return _avatar_from_xml(body)
+
+def resolve_avatars(board, sid_by_row, path, salt, offline=False):
+    """Attach 'avatar' to named rows. sid_by_row maps id(row) -> steamid. Cache keys are salted hashes."""
+    try:
+        cache = json.load(open(path))
+        if not isinstance(cache, dict): cache = {}
+    except Exception:
+        cache = {}
+    # Migrate any legacy SteamID-keyed entries to salted-hash keys.
+    cache = {(avatar_cache_key(salt, k) if re.fullmatch(r"\d{17}", k) else k): v for k, v in cache.items()}
+    now = int(time.time())
+    wanted = []
+    for w in board["whens"]:
+        for rows in w["boards"].values():
+            for row in rows:
+                sid = sid_by_row.get(id(row))
+                if row.get("named") and sid and sid not in wanted:
+                    wanted.append(sid)
+    looked = rate_limited = 0
+    for sid in wanted:
+        k = avatar_cache_key(salt, sid)
+        c = cache.get(k) if isinstance(cache.get(k), dict) else None
+        age = now - int((c or {}).get("t") or 0)
+        stale = c is None or age > (AVATAR_REFRESH if c.get("u") else AVATAR_RETRY_FAILED)
+        if stale and not offline and not rate_limited:
+            if looked: time.sleep(AVATAR_DELAY)
+            res = _fetch_avatar(sid); looked += 1
+            if res == "rate_limited":
+                rate_limited = 1
+                print("::warning::Steam rate-limited avatar lookups; remaining avatars retry next run.")
+            elif res is None:
+                cache[k] = {"t": (c or {}).get("t", 0) if c and c.get("u") else now - AVATAR_REFRESH + min(AVATAR_RETRY_FAILED, max(0, now - int((c or {}).get("f") or now))),
+                            **({"u": c["u"]} if c and c.get("u") else {})}
+                if not c or not c.get("u"): cache[k]["f"] = now
+            else:
+                cache[k] = {"t": now, **({"u": res} if res else {})}
+    # Publish
+    shown = 0
+    for w in board["whens"]:
+        for rows in w["boards"].values():
+            for row in rows:
+                row.pop("avatar", None)
+                sid = sid_by_row.get(id(row))
+                if not row.get("named") or not sid: continue
+                c = cache.get(avatar_cache_key(salt, sid))
+                u = publish_avatar_url((c or {}).get("u")) if isinstance(c, dict) else None
+                if u:
+                    row["avatar"] = u; shown += 1
+    keep = {avatar_cache_key(salt, s) for s in wanted}
+    cache = {k: v for k, v in cache.items() if k in keep and not re.fullmatch(r"\d{17}", k)}
+    json.dump(dict(sorted(cache.items())), open(path, "w"), separators=(",", ":"))
+    print(f"Avatars: {shown} named rows with pictures, {looked} looked up this run.")
 
 def build(current, archives, optin, salt, wipe_label, example=False, updated=None, have_funstats=False):
     whens = [{"id": "wipe", "label": "This wipe", "boards": top_boards(current, optin, salt, "wipe")}]
@@ -229,6 +343,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--playerranks", required=True); ap.add_argument("--raidlog"); ap.add_argument("--optin")
     ap.add_argument("--funstats"); ap.add_argument("--archive-dir"); ap.add_argument("--salt", default=os.environ.get("BOARD_SALT", ""))
+    ap.add_argument("--avatar-cache", default="data/avatar-cache.json")
+    ap.add_argument("--no-avatar-fetch", action="store_true", help="use cached avatars only (testing)")
     ap.add_argument("--wipe-label", default="Current wipe"); ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if not a.salt: sys.exit("Set --salt or BOARD_SALT (keeps anonymous aliases unguessable)")
@@ -251,6 +367,7 @@ def main():
                     NAMES[k] = clean_name(v["name"])   # older wipes: name from the archive
             arch.append((j.get("label") or os.path.basename(p)[:-5], pl))
     board = build(cur, arch, load_optin(a.optin, exclude), a.salt, a.wipe_label, have_funstats=bool(a.funstats))
+    resolve_avatars(board, ROW_SID, a.avatar_cache, a.salt, offline=a.no_avatar_fetch)
     json.dump(board, open(a.out, "w"), separators=(",", ":"))
     print("wrote", a.out, "players:", len(cur), "opted-in named:", len(load_optin(a.optin, exclude)))
 

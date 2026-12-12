@@ -323,8 +323,11 @@ def main():
     current_for_all = {} if cur_fp in archived_prints else current
 
     ids = set(current) | {sid for x in archives for sid in x["players"]}
-    avatars = refresh_avatars(os.path.join(a.out, "avatars.json"), sorted(ids))
-    write_json(os.path.join(a.out, "avatars.json"), {k: avatars[k] for k in sorted(avatars) if k in ids})
+    # Avatars are now resolved by build_board.py into a cache keyed by salted hash (no SteamIDs in public files).
+    avatars = {}
+    legacy = os.path.join(a.out, "avatars.json")
+    if os.path.exists(legacy):
+        os.remove(legacy)
 
     cats = cats_meta()
     write_json(this_path, {"period": "this-wipe", "updated": updated, "categories": cats,

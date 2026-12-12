@@ -26,8 +26,12 @@ var SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy
 function avatar(row){
   var a = h('span','avatar'+(row.named?'':' anon'));
   if(row.named){
-    if(row.avatar){ var img=new Image(); img.alt=''; img.referrerPolicy='no-referrer'; img.src=row.avatar; a.appendChild(img); }
-    else a.textContent = row.name.charAt(0).toUpperCase();
+    if(row.avatar && /^https:\/\/(avatars|avatars\.akamai)\.steamstatic\.com\//.test(row.avatar)){
+      var img=new Image(); img.alt=''; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer';
+      img.onerror=function(){ a.innerHTML=''; a.textContent=(row.name||'?').charAt(0).toUpperCase(); };   // fall back to the letter circle
+      img.src=row.avatar; a.appendChild(img);
+    } else { a.classList.add('anon'); a.innerHTML=SILHOUETTE; }   // no picture available
+
   } else a.innerHTML = SILHOUETTE;
   return a;
 }
