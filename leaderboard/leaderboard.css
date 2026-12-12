@@ -102,3 +102,42 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;margin-top:30px;colo
 h2{display:flex;align-items:center;gap:10px}
 h2 .ico{width:28px;height:28px}
 @media(max-width:620px){ .ico{width:15px;height:15px} h2 .ico{width:24px;height:24px} .tab{padding:7px 10px} }
+
+/* icon animations: subtle, only on the active tab, on hover, and on the big board header icon */
+.ico svg g, .ico svg .a-blink, .ico svg .a-flicker{transform-box:fill-box;transform-origin:center}
+.ico svg .a-rotor{transform-origin:center}
+.ico svg .a-wiggle{transform-origin:80% 50%}
+.ico svg .a-slip{transform-origin:50% 90%}
+.ico svg .a-chomp{transform-origin:20% 90%}
+.ico svg .a-flicker{transform-origin:50% 0%}
+@media (prefers-reduced-motion: no-preference){
+  .tab.on .ico .a-pulse, .tab:hover .ico .a-pulse, h2 .ico .a-pulse{animation:lbPulse 1.8s ease-in-out infinite}
+  .tab.on .ico .a-tilt, .tab:hover .ico .a-tilt, h2 .ico .a-tilt{animation:lbTilt 2.6s ease-in-out infinite}
+  .tab.on .ico .a-bob, .tab:hover .ico .a-bob, h2 .ico .a-bob{animation:lbBob 2.2s ease-in-out infinite}
+  .tab.on .ico .a-rotor, .tab:hover .ico .a-rotor, h2 .ico .a-rotor{animation:lbRotor .9s linear infinite}
+  .tab.on .ico .a-rumble, .tab:hover .ico .a-rumble, h2 .ico .a-rumble{animation:lbRumble .5s linear infinite}
+  .tab.on .ico .a-step, .tab:hover .ico .a-step, h2 .ico .a-step{animation:lbStep 1.6s ease-in-out infinite}
+  .tab.on .ico .a-shake, .tab:hover .ico .a-shake, h2 .ico .a-shake{animation:lbShake .7s ease-in-out infinite}
+  .tab.on .ico .a-flicker, .tab:hover .ico .a-flicker, h2 .ico .a-flicker{animation:lbFlicker .35s ease-in-out infinite alternate}
+  .tab.on .ico .a-blink, .tab:hover .ico .a-blink, h2 .ico .a-blink{animation:lbBlink 1.1s steps(1,end) infinite}
+  .tab.on .ico .a-wiggle, .tab:hover .ico .a-wiggle, h2 .ico .a-wiggle{animation:lbWiggle 1.2s ease-in-out infinite}
+  .tab.on .ico .a-slip, .tab:hover .ico .a-slip, h2 .ico .a-slip{animation:lbSlip 2.4s ease-in-out infinite}
+  .tab.on .ico .a-wobble, .tab:hover .ico .a-wobble, h2 .ico .a-wobble{animation:lbWobble 1.8s ease-in-out infinite}
+  .tab.on .ico .a-crawl, .tab:hover .ico .a-crawl, h2 .ico .a-crawl{animation:lbCrawl 2s ease-in-out infinite}
+  .tab.on .ico .a-chomp, .tab:hover .ico .a-chomp, h2 .ico .a-chomp{animation:lbChomp 1.3s ease-in-out infinite}
+}
+@keyframes lbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes lbTilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes lbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes lbRotor{0%{transform:scaleX(1)}25%{transform:scaleX(.15)}50%{transform:scaleX(1)}75%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+@keyframes lbRumble{0%,100%{transform:translate(0,0)}25%{transform:translate(.5px,-.4px)}50%{transform:translate(-.4px,.3px)}75%{transform:translate(.3px,.4px)}}
+@keyframes lbStep{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.5px) rotate(-4deg)}}
+@keyframes lbShake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-.7px) rotate(-2deg)}75%{transform:translateX(.7px) rotate(2deg)}}
+@keyframes lbFlicker{0%{transform:scaleY(.75);opacity:.6}100%{transform:scaleY(1.15);opacity:1}}
+@keyframes lbBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+@keyframes lbWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes lbSlip{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}
+@keyframes lbWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes lbCrawl{0%,100%{transform:translateX(0)}50%{transform:translateX(1.4px)}}
+@keyframes lbChomp{0%,60%,100%{transform:rotate(0) scale(1)}75%{transform:rotate(-9deg) scale(.94)}85%{transform:rotate(2deg) scale(1.02)}}
+@media (prefers-reduced-motion: reduce){ .ico svg *, .ico svg{animation:none!important} }
