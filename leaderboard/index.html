@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaderboard | TETANUS No BP Wipe</title>
-<meta name="description" content="TETANUS leaderboard: top 10 per category for this wipe, last wipe and all time. Players are anonymous by default.">
+<meta name="description" content="TETANUS leaderboard: top 10 per category for this wipe, last wipe and all time.">
 <meta property="og:title" content="TETANUS Leaderboard">
 <meta property="og:description" content="Top players on the TETANUS No BP Wipe Rust server.">
 <meta property="og:image" content="../assets/header.jpg">
@@ -29,17 +29,6 @@
       <label for="when">When</label>
       <div class="seg" id="when" role="tablist"></div>
     </div>
-    <div class="ctl">
-      <label>Players</label>
-      <div class="seg" id="who" role="tablist">
-        <button type="button" data-v="all" class="on">Everyone</button>
-        <button type="button" data-v="named">Named only</button>
-      </div>
-    </div>
-    <div class="ctl">
-      <label for="showNames">Names</label>
-      <label class="switch"><input type="checkbox" id="showNames" checked><span class="knob"></span><span class="swt" id="swt">Show opted-in names</span></label>
-    </div>
   </section>
 
   <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
@@ -58,11 +47,9 @@
 
   <section class="optin">
     <div>
-      <h3>Everyone is anonymous by default</h3>
-      <p>Players show up as <b>Survivor XXXX</b>. A way to put your Steam name on the board is coming soon.
-      Admins never appear.</p>
+      <h3>Names on the leaderboard</h3>
+      <p id="optoutNote">Opt-out command coming soon.</p>
     </div>
-    <span class="btn soon" aria-disabled="true">Name opt-in coming soon</span>
   </section>
 
   <p class="fine">Top 10 per category, refreshed about every 15 minutes from server stats. K/D and headshot % need at least 10 PvP kills.

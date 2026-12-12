@@ -10,7 +10,9 @@ Inputs (all local files; this script never touches the server):
   --archive-dir  folder of normalised snapshots from earlier wipes (for "Last wipe" / "All time")
   --salt         secret text kept in CI. Anonymous aliases are sha256(salt + steamid), so they are stable
                  during a wipe but nobody can reverse them to a Steam ID. Never commit the salt.
-Output JSON never contains Steam IDs or names for anonymous players. Only an alias.
+Names by default (Daniel, Dec 11 2026: players are opted in by playing and opt out with /lbhide).
+Players in the plugin's OptOut list are shown under an anonymous alias "Survivor XXXX".
+Output JSON never contains Steam IDs. Names are sanitised and length-capped.
 """
 import argparse, glob, hashlib, json, os, re, sys
 from datetime import datetime, timezone
@@ -87,6 +89,7 @@ def read_playerranks(path, exclude):
             s[k] = num(p.get(k))
         s["HumanMeatEaten"] = 0.0
         # a player whose only activity is a funny stat should still be on the board
+        s["_name"] = p.get("Name")
         out[sid] = s
     return out
 
@@ -146,6 +149,34 @@ def metric(cid, s):
     if cid in FUN_FIELDS: return s.get(FUN_FIELDS[cid], 0), ""
     raise KeyError(cid)
 
+NAMES = {}   # steamid -> sanitised display name (never written with the id)
+
+def clean_name(n):
+    """Strip control / invisible / bidi characters, collapse spaces, cap at 32 chars. HTML escaping is done by the page (textContent)."""
+    import unicodedata
+    n = str(n or "")
+    n = "".join(ch for ch in n if ch.isprintable() and unicodedata.category(ch) not in ("Cf", "Cc", "Cs", "Co", "Cn"))
+    n = " ".join(n.split())[:32].strip()
+    return n
+
+def remember_names(players):
+    for sid, s in players.items():
+        nm = clean_name(s.get("_name"))
+        if nm:
+            NAMES[sid] = nm
+
+OPTOUT = set()
+
+def load_optout(path):
+    """Opted-out SteamIDs from the plugin data file: {"OptOut": ["765...", ...]} (a dict is accepted too)."""
+    if not path or not os.path.exists(path):
+        return set()
+    raw = json.load(open(path, encoding="utf-8-sig"))
+    o = raw.get("OptOut") if isinstance(raw, dict) else None
+    if isinstance(o, dict):
+        o = [k for k, v in o.items() if v]
+    return {str(x) for x in (o or [])}
+
 def alias(salt, sid, tag):
     return "Survivor " + hashlib.sha256(f"{salt}|{tag}|{sid}".encode()).hexdigest()[:4].upper()
 
@@ -160,11 +191,13 @@ def top_boards(players, optin, salt, tag):
         out = []
         for i, (v, sid, detail) in enumerate(rows[:TOP_N], 1):
             row = {"rank": i, "value": v, "detail": detail, "alias": alias(salt, sid, tag)}
-            o = optin.get(sid)
-            if o:
-                row.update(named=True, name=o["name"], id=sid, avatar=o.get("avatar") or None)
-            else:
+            nm = NAMES.get(sid)
+            # Named by default. Opted-out players, and names that are missing, look like a SteamID, or contain the blocked
+            # owner name, are shown under the anonymous alias instead.
+            if sid in OPTOUT or not nm or NAME_BLOCK.search(nm) or re.fullmatch(r"\d{17}", nm):
                 row.update(named=False)
+            else:
+                row.update(named=True, name=nm)
             out.append(row)
         boards[c["id"]] = out
     return boards
@@ -189,7 +222,8 @@ def build(current, archives, optin, salt, wipe_label, example=False, updated=Non
     meta = [{k: c.get(k) for k in ("id", "group", "label", "unit", "fmt", "src", "desc")}
             for c in CATEGORIES if have_funstats or not c.get("needs_plugin")]
     return {"example": example, "updated": updated or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "wipe_label": wipe_label, "top_n": TOP_N, "categories": meta, "whens": whens}
+            "wipe_label": wipe_label, "top_n": TOP_N, "names_default": True, "optout_available": have_funstats,
+            "categories": meta, "whens": whens}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -202,6 +236,8 @@ def main():
     cur = read_playerranks(a.playerranks, exclude)
     if a.raidlog: apply_raidlog(cur, a.raidlog, exclude)
     if a.funstats: apply_funstats(cur, a.funstats)
+    remember_names(cur)
+    OPTOUT.update(load_optout(a.funstats))
     arch = []
     if a.archive_dir:
         for p in sorted(glob.glob(os.path.join(a.archive_dir, "*.json"))):
@@ -211,6 +247,8 @@ def main():
             for k, v in j["players"].items():
                 if k in exclude or not isinstance(v, dict): continue
                 pl[k] = v["s"] if isinstance(v.get("s"), dict) else v
+                if isinstance(v.get("name"), str) and k not in NAMES and clean_name(v["name"]):
+                    NAMES[k] = clean_name(v["name"])   # older wipes: name from the archive
             arch.append((j.get("label") or os.path.basename(p)[:-5], pl))
     board = build(cur, arch, load_optin(a.optin, exclude), a.salt, a.wipe_label, have_funstats=bool(a.funstats))
     json.dump(board, open(a.out, "w"), separators=(",", ":"))
