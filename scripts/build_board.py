@@ -17,8 +17,8 @@ Output JSON never contains Steam IDs. Names are sanitised and length-capped.
 import argparse, glob, hashlib, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-# Never on the board, named or anonymous. Owner account + the undercover account. Extra: env EXCLUDE_IDS=a,b
-EXCLUDE_IDS = {"76561198040633460", "76561198598166688"}
+# Never on the board, named or anonymous. Owner account only. Extra: env EXCLUDE_IDS=a,b
+EXCLUDE_IDS = {"76561198040633460"}
 # Names that must never be shown even if someone opted in (real name of the owner).
 NAME_BLOCK = re.compile(r"krumenacker", re.I)
 MIN_KILLS_FOR_RATIOS = 10   # K/D and headshot % need this many PvP kills to qualify
