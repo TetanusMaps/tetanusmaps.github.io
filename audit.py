@@ -1,0 +1,46 @@
+import os, posixpath, stat, re, paramiko
+host=os.environ["SFTP_HOST"].strip(); user=os.environ["SFTP_USER"].strip()
+port=int(os.environ.get("SFTP_PORT","").strip() or 22)
+t=paramiko.Transport((host,port)); t.banner_timeout=30
+t.connect(username=user,password=os.environ["SFTP_PASSWORD"])
+s=paramiko.SFTPClient.from_transport(t)
+secrets=[v for v in (host,user,os.environ["SFTP_PASSWORD"]) if v]
+def red(x):
+    for v in secrets: x=x.replace(v,"***")
+    x=re.sub(r'(?i)(password|secret|token|apikey|api_key|key)("\s*[:=]\s*"?|\s*[:=]\s*)([^\s",]+)', r'\1\2<redacted>', x)
+    return x
+print("ROOT:", s.listdir("."))
+files=[]
+def walk(p, depth=0):
+    try: attrs=s.listdir_attr(p or ".")
+    except Exception as e: print("ERR list", p, type(e).__name__); return
+    for a in attrs:
+        fp=posixpath.join(p,a.filename) if p else a.filename
+        if stat.S_ISDIR(a.st_mode):
+            top = fp.split("/")
+            # skip heavy/irrelevant dirs
+            if a.filename in ("Bundles","RustDedicated_Data","steamapps","Steam",".steam","MonoBleedingEdge","maps","demos","HarmonyMods") : continue
+            if depth<6: walk(fp, depth+1)
+        else:
+            files.append((fp,a.st_size,a.st_mtime))
+walk("")
+print("FILES:", len(files))
+import datetime
+for fp,sz,mt in files:
+    if re.search(r'(rust\.properties|rustdescription|server\.cfg|serverauto\.cfg|oxide/(config|lang)/|carbon/(config|lang)/)', fp, re.I):
+        print("  ", fp, sz, datetime.datetime.utcfromtimestamp(mt).isoformat())
+pat=re.compile(r'secure|\btpm\b', re.I)
+TEXT=(".cfg",".json",".txt",".cs",".properties",".yml",".yaml",".ini",".xml",".lang",".md")
+for fp,sz,mt in files:
+    if not fp.lower().endswith(TEXT) or sz>8_000_000: continue
+    if "/logs/" in fp or fp.startswith("logs/") or "command" in fp.lower(): continue
+    if re.search(r'player\.|\.db|\.sav|\.map', fp): continue
+    try:
+        with s.open(fp,"rb") as f: data=f.read()
+    except Exception as e:
+        print("ERR read", fp, type(e).__name__); continue
+    txt=data.decode("utf-8","replace")
+    hits=[(i+1,l) for i,l in enumerate(txt.splitlines()) if pat.search(l)]
+    if hits:
+        print("=== HIT", fp, len(hits))
+        for n,l in hits[:40]: print("   %d: %s"%(n, red(l.strip())[:400]))
