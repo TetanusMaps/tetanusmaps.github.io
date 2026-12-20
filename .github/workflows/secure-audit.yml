@@ -14,5 +14,6 @@ jobs:
       SFTP_USER: ${{ secrets.SFTP_USER }}
       SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
     steps:
+      - uses: actions/checkout@v4
       - run: pip install --quiet paramiko
       - run: python audit.py
