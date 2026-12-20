@@ -30,7 +30,7 @@ for fp,sz,mt in files:
     if re.search(r'(rust\.properties|rustdescription|server\.cfg|serverauto\.cfg|oxide/(config|lang)/|carbon/(config|lang)/)', fp, re.I):
         print("  ", fp, sz, datetime.datetime.utcfromtimestamp(mt).isoformat())
 pat=re.compile(r'secure|\btpm\b|verified', re.I)
-TEXT=(".cfg",".json",".txt",".cs",".properties",".yml",".yaml",".ini",".xml",".lang",".md")
+TEXT=(".log",".cfg",".json",".txt",".cs",".properties",".yml",".yaml",".ini",".xml",".lang",".md")
 for fp,sz,mt in files:
     if not fp.lower().endswith(TEXT) or sz>8_000_000: continue
     if "/logs/" in fp and "2026-12-20" not in fp: continue
