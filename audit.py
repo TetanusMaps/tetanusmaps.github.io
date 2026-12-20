@@ -29,11 +29,11 @@ import datetime
 for fp,sz,mt in files:
     if re.search(r'(rust\.properties|rustdescription|server\.cfg|serverauto\.cfg|oxide/(config|lang)/|carbon/(config|lang)/)', fp, re.I):
         print("  ", fp, sz, datetime.datetime.utcfromtimestamp(mt).isoformat())
-pat=re.compile(r'secure|\btpm\b', re.I)
+pat=re.compile(r'secure|\btpm\b|verified', re.I)
 TEXT=(".cfg",".json",".txt",".cs",".properties",".yml",".yaml",".ini",".xml",".lang",".md")
 for fp,sz,mt in files:
     if not fp.lower().endswith(TEXT) or sz>8_000_000: continue
-    if "/logs/" in fp or fp.startswith("logs/") or "command" in fp.lower(): continue
+    if "/logs/" in fp and "2026-12-20" not in fp: continue
     if re.search(r'player\.|\.db|\.sav|\.map', fp): continue
     try:
         with s.open(fp,"rb") as f: data=f.read()
@@ -60,3 +60,7 @@ print("---- TREE ----")
 for fp,sz,mt in files:
     if not fp.lower().endswith((".cfg",".json")) or "/logs/" in fp:
         print("   ", fp, sz)
+
+print("---- CHATCFG ----")
+for fp in ["oxide/config/ServerChat.json","oxide/config/PlaytimeTracker.json"]:
+    with s.open(base+fp,"rb") as f: print("#####",fp); print(red(f.read().decode("utf-8","replace"))[:3000])
