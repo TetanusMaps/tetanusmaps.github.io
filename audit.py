@@ -64,3 +64,15 @@ for fp,sz,mt in files:
 print("---- CHATCFG ----")
 for fp in ["oxide/config/ServerChat.json","oxide/config/PlaytimeTracker.json"]:
     with s.open(base+fp,"rb") as f: print("#####",fp); print(red(f.read().decode("utf-8","replace"))[:3000])
+
+print("---- SAYS today ----")
+import collections
+c=collections.Counter()
+with s.open(base+"server/my_server_identity/command_history/commands_2026-12-20.log","rb") as f:
+    for l in f.read().decode("utf-8","replace").splitlines():
+        if re.search(r'\] (say|global\.say|chat\.say|chat\.broadcast) ', l):
+            c[(l[1:20], re.sub(r'^.*?\] ','',l)[:300])]+=1
+seen=set()
+for (t,m),n in sorted(c.items()):
+    if m in seen: continue
+    seen.add(m); print(n, m)
