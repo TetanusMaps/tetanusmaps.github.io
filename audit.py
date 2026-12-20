@@ -44,3 +44,19 @@ for fp,sz,mt in files:
     if hits:
         print("=== HIT", fp, len(hits))
         for n,l in hits[:40]: print("   %d: %s"%(n, red(l.strip())[:400]))
+
+print("---- DETAIL ----")
+base="1. TETANUS NO BP WIPE/"
+for fp in ["rust.properties","rustdescription.cfg","server/my_server_identity/cfg/server.cfg","oxide/config/Welcomer.json","oxide/lang/en/Welcomer.json","oxide/config/ServerInfo.json","oxide/config/ServerChat.json","oxide/config/PlaytimeTracker.json"]:
+    try:
+        with s.open(base+fp,"rb") as f: txt=f.read().decode("utf-8","replace")
+    except Exception as e:
+        print("ERR", fp, type(e).__name__); continue
+    print("#####", fp)
+    for l in txt.splitlines():
+        if fp=="rust.properties" and l.startswith("rcon_password"): continue
+        print("   "+red(l)[:1500])
+print("---- TREE ----")
+for fp,sz,mt in files:
+    if not fp.lower().endswith((".cfg",".json")) or "/logs/" in fp:
+        print("   ", fp, sz)
