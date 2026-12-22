@@ -22,42 +22,54 @@ def walk(p, depth=0):
 walk("")
 print("FILES:", len(files))
 def iso(mt): return datetime.datetime.utcfromtimestamp(mt).isoformat()
-print("---- SA / LOG / PERM FILES ----")
+
+import json
+print("---- users/groups files ----")
 for fp,sz,mt in files:
-    if re.search(r'(serverarmour|oxide/logs|oxide/data/users|console\.log|command_history|/logs?/)', fp, re.I):
-        print("  ", fp, sz, iso(mt))
-base="1. TETANUS NO BP WIPE/"
-for fp in ["oxide/config/ServerArmour.json","oxide/data/ServerArmour.json"]:
-    try:
-        a=s.stat(base+fp)
-        with s.open(base+fp,"rb") as f: txt=f.read().decode("utf-8","replace")
-        print("#####", fp, iso(a.st_mtime)); print(red(txt))
-    except Exception as e: print("ERR", fp, type(e).__name__)
+    if re.search(r'(users|groups)\.(json|data)$|oxide/data/oxide', fp, re.I): print("  ", fp, sz, iso(mt))
+for fp,sz,mt in files:
+    if fp.endswith("users.json") or fp.endswith("groups.json"):
+        try:
+            d=json.loads(s.open(fp,"rb").read().decode("utf-8","replace"))
+            if "users" in d or "groups" in d:
+                for g,v in d.get("groups",{}).items():
+                    perms=[p for p in v.get("perms",[]) if "armour" in p.lower()]
+                    print("  group",g,perms)
+                for uid,v in d.get("users",{}).items():
+                    perms=[p for p in v.get("perms",[]) if "armour" in p.lower()]
+                    if perms: print("  user",uid,v.get("username"),perms)
+            else:
+                for k,v in d.items():
+                    txt=json.dumps(v)
+                    if "serverarmour" in txt.lower(): print("  ",fp,k,red(txt)[:300])
+        except Exception as e: print("ERR", fp, type(e).__name__)
+print("---- LANG ----")
 try:
-    with s.open(base+"oxide/data/users.json","rb") as f: u=f.read().decode("utf-8","replace")
-    import json
-    d=json.loads(u)
-    for grp in ("groups","permissions"):
-        pass
-    print("##### users.json groups with SA perms")
-    for g,v in d.get("groups",{}).items():
-        perms=[p for p in v.get("perms",[]) if "armour" in p.lower() or "whitelist" in p.lower()]
-        if perms or g in ("admin","owner"): print("  group",g,perms)
-    print("##### users with SA perms")
-    for uid,v in d.get("users",{}).items():
-        perms=[p for p in v.get("perms",[]) if "armour" in p.lower() or "whitelist" in p.lower()]
-        if perms: print("  ",uid,v.get("username"),perms, "groups:", v.get("groups"))
-except Exception as e: print("ERR users", type(e).__name__, e)
-pat=re.compile(r'vpn|proxy|bad ?ip|serverarmour|server armour|\[SA\]|kicked|kick', re.I)
-print("---- LOG HITS (since Dec 1) ----")
-for fp,sz,mt in sorted(files):
-    if not re.search(r'(\.log|\.txt)$', fp, re.I): continue
-    if not re.search(r'(log|console|command_history)', fp, re.I): continue
-    if mt < datetime.datetime(2026,12,1).timestamp(): continue
-    if sz>60_000_000: print("SKIP big", fp, sz); continue
-    try:
-        with s.open(fp,"rb") as f: txt=f.read().decode("utf-8","replace")
-    except Exception as e: print("ERR read", fp, type(e).__name__); continue
-    hits=[l for l in txt.splitlines() if re.search(r'vpn|proxy|bad ?ip|serverarmour|\[SA\]', l, re.I)]
-    print("==", fp, sz, iso(mt), "hits", len(hits))
-    for l in hits[:400]: print("   ", red(l.strip())[:300])
+    print(s.open(base+"oxide/lang/en/ServerArmour.json","rb").read().decode("utf-8","replace"))
+except Exception as e: print("ERR lang", type(e).__name__)
+print("---- PLUGIN VPN / WHITELIST CODE ----")
+src=s.open(base+"oxide/plugins/ServerArmour.cs","rb").read().decode("utf-8","replace").splitlines()
+for n,l in enumerate(src):
+    if re.search(r'whitelist\.badip|VPN|vpn|Proxy|proxy|IsAdmin|Ignore Admins|authLevel', l):
+        print("%5d: %s"%(n+1, red(l.strip())[:220]))
+print("---- KICK CONTEXT ----")
+for day,times in (("2026-12-09",["09:1"]),("2026-12-10",["23:1"]),("2026-12-15",["20:3","20:4"]),("2026-12-11",["07:58"])):
+    txt=s.open(base+"oxide/logs/oxide_"+day+".txt","rb").read().decode("utf-8","replace").splitlines()
+    print("== oxide", day)
+    for n,l in enumerate(txt):
+        if any(l.strip().startswith(t) for t in times) or (day=="2026-12-11" and "whitelist.badip" in l):
+            for m in range(max(0,n-4), min(len(txt), n+6)):
+                if day=="2026-12-11" or re.search(r'Soggy|pose|GOA|JULIAN|kick|VPN|connect|joined|disconnect|whitelist|badip', txt[m], re.I):
+                    print("   ", red(txt[m].strip())[:260])
+            print("   --")
+for day in ("2026-12-10","2026-12-15","2026-12-16"):
+    try: txt=s.open(base+"server/my_server_identity/command_history/commands_"+day+".log","rb").read().decode("utf-8","replace").splitlines()
+    except Exception as e: continue
+    print("== commands", day)
+    for l in txt:
+        if re.search(r'Soggy|pose|GOA|kick|vpn|badip|whitelist', l, re.I): print("   ", red(l.strip())[:260])
+for day in ("2026-12-10","2026-12-11","2026-12-15","2026-12-16","2026-12-17","2026-12-21"):
+    try: txt=s.open(base+"oxide/logs/TetanusChatLog/tetanuschatlog_chat-"+day+".txt","rb").read().decode("utf-8","replace").splitlines()
+    except Exception as e: continue
+    for l in txt:
+        if re.search(r'Soggy|pose \| GOA|vpn|kick', l, re.I): print("   chat", day, red(l.strip())[:260])
