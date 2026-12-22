@@ -44,33 +44,31 @@ for fp,sz,mt in files:
                     txt=json.dumps(v)
                     if "serverarmour" in txt.lower(): print("  ",fp,k,red(txt)[:300])
         except Exception as e: print("ERR", fp, type(e).__name__)
-print("---- LANG ----")
-try:
-    print(s.open(base+"oxide/lang/en/ServerArmour.json","rb").read().decode("utf-8","replace"))
-except Exception as e: print("ERR lang", type(e).__name__)
-print("---- PLUGIN VPN / WHITELIST CODE ----")
-src=s.open(base+"oxide/plugins/ServerArmour.cs","rb").read().decode("utf-8","replace").splitlines()
-for n,l in enumerate(src):
-    if re.search(r'whitelist\.badip|VPN|vpn|Proxy|proxy|IsAdmin|Ignore Admins|authLevel', l):
-        print("%5d: %s"%(n+1, red(l.strip())[:220]))
-print("---- KICK CONTEXT ----")
-for day,times in (("2026-12-09",["09:1"]),("2026-12-10",["23:1"]),("2026-12-15",["20:3","20:4"]),("2026-12-11",["07:58"])):
-    txt=s.open(base+"oxide/logs/oxide_"+day+".txt","rb").read().decode("utf-8","replace").splitlines()
-    print("== oxide", day)
-    for n,l in enumerate(txt):
-        if any(l.strip().startswith(t) for t in times) or (day=="2026-12-11" and "whitelist.badip" in l):
-            for m in range(max(0,n-4), min(len(txt), n+6)):
-                if day=="2026-12-11" or re.search(r'Soggy|pose|GOA|JULIAN|kick|VPN|connect|joined|disconnect|whitelist|badip', txt[m], re.I):
-                    print("   ", red(txt[m].strip())[:260])
-            print("   --")
-for day in ("2026-12-10","2026-12-15","2026-12-16"):
-    try: txt=s.open(base+"server/my_server_identity/command_history/commands_"+day+".log","rb").read().decode("utf-8","replace").splitlines()
-    except Exception as e: continue
-    print("== commands", day)
+
+print("---- PERMS (proto strings) ----")
+for fp in [base+"oxide/data/oxide.users.data", base+"oxide/data/oxide.groups.data"]:
+    raw=s.open(fp,"rb").read()
+    parts=re.findall(rb'[\x20-\x7e\xc2-\xf4][\x20-\x7e\x80-\xbf]{3,}', raw)
+    txt=[p.decode("utf-8","replace") for p in parts]
+    print("==", fp)
+    cur=None
+    for t in txt:
+        if re.fullmatch(r'7656119\d{10}', t) or t in ("default","admin","moderator","vip"): cur=t; print("  [%s]"%t)
+        elif "armour" in t.lower() or "whitelist" in t.lower(): print("     ", cur, "->", t)
+print("---- SA KICKS ALL TYPES since Dec 1 ----")
+for fp,sz,mt in sorted(files):
+    m=re.search(r'oxide_(\d{4}-\d\d-\d\d)\.txt$', fp)
+    if not m or m.group(1) < "2026-12-01": continue
+    txt=s.open(fp,"rb").read().decode("utf-8","replace").splitlines()
     for l in txt:
-        if re.search(r'Soggy|pose|GOA|kick|vpn|badip|whitelist', l, re.I): print("   ", red(l.strip())[:260])
-for day in ("2026-12-10","2026-12-11","2026-12-15","2026-12-16","2026-12-17","2026-12-21"):
-    try: txt=s.open(base+"oxide/logs/TetanusChatLog/tetanuschatlog_chat-"+day+".txt","rb").read().decode("utf-8","replace").splitlines()
-    except Exception as e: continue
-    for l in txt:
-        if re.search(r'Soggy|pose \| GOA|vpn|kick', l, re.I): print("   chat", day, red(l.strip())[:260])
+        if re.search(r'Server Armour\] .*(kicked|banned|not allowed)|was kicked|Kicking', l, re.I):
+            print("  ", m.group(1), red(l.strip())[:220])
+print("---- SOGGY later ----")
+for fp,sz,mt in sorted(files):
+    if "TetanusChatLog" in fp and fp[-14:-4] >= "2026-12-15":
+        for l in s.open(fp,"rb").read().decode("utf-8","replace").splitlines():
+            if "Soggy" in l: print("  ", red(l.strip())[:200]); break
+    m=re.search(r'oxide_(\d{4}-\d\d-\d\d)\.txt$', fp)
+    if m and m.group(1) >= "2026-12-15":
+        for l in s.open(fp,"rb").read().decode("utf-8","replace").splitlines():
+            if "Soggy" in l and "Welcomer" in l: print("  ", m.group(1), red(l.strip())[:200])
