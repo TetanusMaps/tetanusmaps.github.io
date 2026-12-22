@@ -24,11 +24,12 @@ print("FILES:", len(files))
 def iso(mt): return datetime.datetime.utcfromtimestamp(mt).isoformat()
 
 import json
+base="1. TETANUS NO BP WIPE/"
 print("---- users/groups files ----")
 for fp,sz,mt in files:
     if re.search(r'(users|groups)\.(json|data)$|oxide/data/oxide', fp, re.I): print("  ", fp, sz, iso(mt))
 for fp,sz,mt in files:
-    if fp.endswith("users.json") or fp.endswith("groups.json"):
+    if fp.endswith("oxide.users.data") or fp.endswith("oxide.groups.data") or fp.endswith("oxide.covalence.data"):
         try:
             d=json.loads(s.open(fp,"rb").read().decode("utf-8","replace"))
             if "users" in d or "groups" in d:
